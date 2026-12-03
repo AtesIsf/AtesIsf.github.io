@@ -32,8 +32,11 @@ and drops into supervisor mode. Timer interrupts drive a trap dispatcher that
 preempts processes under a priority scheduler with context switching.
 Processes synchronize with semaphores and sleep on a delta queue, and memory
 comes from a bitmap-based page allocator that hands out contiguous multi-page
-regions. A bare-metal test suite runs headless under QEMU and powers the VM
-off when done.</p>
+regions. User processes run in U-mode, each in its own Sv39 address space,
+and enter the kernel through an assembly trap vector and ecall syscalls.
+Killed processes become zombies that a high-priority reaper, the hunter,
+frees along with their memory and page tables. A bare-metal test suite
+runs headless under QEMU and powers the VM off when done.</p>
 <p class="stack">~3,400 lines (~5,000 with tests) · 12 test suites across
 11 subsystems</p>
 <p class="stack">Stack: C, Assembly, QEMU, Docker/Podman</p>
