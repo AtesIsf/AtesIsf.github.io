@@ -1,16 +1,8 @@
-/* Kanagawa Dragon (dark, from foot config); Kanagawa Lotus (light),
-   darkened slightly for WCAG AA contrast */
+/* Kanagawa Dragon, from foot config; dark mode only */
 :root {
+  color-scheme: dark;
   --base: #181616; --surface: #0d0c0c; --border: #393836;
   --text: #c5c9c5; --subtle: #a6a69c; --heading: #b6927b;
   --link: #8ba4b0; --link-hover: #7fb4ca; --accent: #c4b28a;
   --active: #c4746e; --box-edge: #2d4f67;
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    --base: #e5ddb0; --surface: #f2ecbc; --border: #8a8980;
-    --text: #545464; --subtle: #625f54; --heading: #6e5d3e;
-    --link: #46608e; --link-hover: #624c83; --accent: #656035;
-    --active: #a93646; --box-edge: #4d699b;
-  }
 }
