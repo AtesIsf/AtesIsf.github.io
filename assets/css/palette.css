@@ -1,16 +1,16 @@
+/* Kanagawa Dragon (dark, from foot config); Kanagawa Lotus (light),
+   darkened slightly for WCAG AA contrast */
 :root {
-  --base: #191724; --surface: #1f1d2e;
-  --text: #e0def4; --subtle: #908caa; --muted: #6e6a86;
-  --love: #eb6f92; --gold: #f6c177; --rose: #ebbcba;
-  --pine: #31748f; --foam: #9ccfd8; --iris: #c4a7e7;
-  --border: #47435d;
+  --base: #181616; --surface: #0d0c0c; --border: #393836;
+  --text: #c5c9c5; --subtle: #a6a69c; --heading: #b6927b;
+  --link: #8ba4b0; --link-hover: #7fb4ca; --accent: #c4b28a;
+  --active: #c4746e; --box-edge: #2d4f67;
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --base: #faf4ed; --surface: #fffaf3;
-    --text: #575279; --subtle: #6e6a86; --muted: #6e6a86;
-    --love: #b4637a; --gold: #9a6412; --rose: #575279;
-    --pine: #286983; --foam: #56949f; --iris: #286983;
-    --border: #9893a5;
+    --base: #e5ddb0; --surface: #f2ecbc; --border: #8a8980;
+    --text: #545464; --subtle: #625f54; --heading: #6e5d3e;
+    --link: #46608e; --link-hover: #624c83; --accent: #656035;
+    --active: #a93646; --box-edge: #4d699b;
   }
 }
