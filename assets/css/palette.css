@@ -1,8 +1,18 @@
 /* Kanagawa Dragon, from foot config; dark mode only */
 :root {
   color-scheme: dark;
-  --base: #181616; --surface: #0d0c0c; --border: #393836;
+  --base: #181616; --border: #393836;
   --text: #c5c9c5; --subtle: #a6a69c; --heading: #b6927b;
   --link: #8ba4b0; --link-hover: #7fb4ca; --accent: #c4b28a;
-  --active: #c4746e; --box-edge: #2d4f67;
+  --active: #c4746e;
+  /* foot: regular0-7 */
+  --ansi0: #0d0c0c; --ansi1: #c4746e; --ansi2: #8a9a7b; --ansi3: #c4b28a;
+  --ansi4: #8ba4b0; --ansi5: #a292a3; --ansi6: #8ea4a2; --ansi7: #c8c093;
+  /* foot: bright0-7 */
+  --ansi8: #a6a69c; --ansi9: #e46876; --ansi10: #87a987;
+  --ansi11: #e6c384; --ansi12: #7fb4ca; --ansi13: #938aa9;
+  --ansi14: #7aa89f; --ansi15: #c5c9c5;
+  /* foot: background, foreground, selection */
+  --term-bg: #181616; --term-fg: #c5c9c5;
+  --sel-bg: #2d4f67; --sel-fg: #c8c093;
 }

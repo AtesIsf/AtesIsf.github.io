@@ -4,62 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ateş İsfendiyaroğlu</title>
-<meta name="description" content="Ateş İsfendiyaroğlu: Purdue CS + Economics student focused on operating systems and systems software. Building RIO, a 64-bit RISC-V kernel.">
+<meta name="description"
+content="Ateş İsfendiyaroğlu: Purdue CS + Economics student focused on
+operating systems and systems software. Building RIO, a 64-bit RISC-V
+kernel.">
 <meta property="og:title" content="Ateş İsfendiyaroğlu">
-<meta property="og:description" content="Ateş İsfendiyaroğlu: Purdue CS + Economics student focused on operating systems and systems software. Building RIO, a 64-bit RISC-V kernel.">
+<meta property="og:description"
+content="Ateş İsfendiyaroğlu: Purdue CS + Economics student focused on
+operating systems and systems software. Building RIO, a 64-bit RISC-V
+kernel.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/palette.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="side">
+<p class="name">Ateş İsfendiyaroğlu</p>
+<p class="role">Systems software. Purdue CS + Economics.</p>
+<p class="intern">Open to Summer 2027 internships</p>
+<ul class="links">
+<li><a href="https://github.com/AtesIsf">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
+<li><a href="assets/files/resume.pdf">Resume</a></li>
+<li><a href="mailto:aisfendi@purdue.edu">Email</a></li>
+</ul>
 <nav aria-label="Main">
 <a href="index.html" aria-current="page">Home</a>
 <a href="projects.html">Projects</a>
 <a href="research.html">Research</a>
-<a href="setup.html">Setup <img src="assets/img/linux.png" alt="" class="nav-icon" width="41" height="48"></a>
+<a href="setup.html">Setup
+<img src="assets/img/linux.png" alt="" class="nav-icon"
+width="41" height="48"></a>
 <a href="writing.html">Writing</a>
 </nav>
 </header>
-<main>
-<h1>Ateş İsfendiyaroğlu</h1>
+<main id="main">
+<h1 class="sr-only">Ateş İsfendiyaroğlu</h1>
 <!--
   PRIVACY: assets/files/resume.pdf is a public, phone-free copy of the
   resume. Never replace it with the application resume (which includes a
   phone number). Build it from ~/Documents/Resume_main.tex with the phone
   line removed, and check the PDF text has no phone number.
 -->
-<p class="subtitle">
-<a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a> |
-<a href="https://github.com/AtesIsf">GitHub</a> |
-<a href="assets/files/resume.pdf">Resume</a> |
-<a href="mailto:aisfendi@purdue.edu">Contact&nbsp;Me</a></p>
-<p>I build systems software from first principles, and I like understanding how things work under the hood.</p>
-<p>Previously co-authored an <a href="research.html">ICLR 2023 paper</a> on biologically plausible neural networks.</p>
-<section class="box">
+<p>I build systems software from first principles, and I like understanding
+how things work under the hood.</p>
+<p>Previously co-authored an <a href="research.html">ICLR 2023 paper</a> on
+biologically plausible neural networks.</p>
+<!-- rio:begin -->
+<figure>
+<pre class="term" tabindex="0">
+<span class="b c14">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         Welcome to RIO         
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+</span> ++ type &quot;?&quot; for help         
+
+&gt;&gt;&gt; ?
+
+RIO Shell Commands:
+	?:            Prints this text
+	exit:         Exits the shell
+	shutdown:     Shuts RIO down
+	proclist:     Lists active processes
+	getpid:       Prints the curr process id
+	kill &lt;pid&gt;:   Kills the given &lt;pid&gt;
+	spawn &lt;n&gt;:    Spawn a useless process with priority &lt;n&gt;
+	sleep &lt;ms&gt;:   Sleeps for &lt;ms&gt; milliseconds
+	clear:        Clears the screen
+	echo &lt;msg&gt;:   Echoes the given text &lt;msg&gt;
+	fetch:        Prints a fetch for RIO
+
+&gt;&gt;&gt; fetch
+
+<span class="b c14">                  shell@rio</span>
+<span class="b c14">      \\          OS:        </span>RIO
+<span class="b c14">      (o&gt;         KERNEL:    </span>rio-riscv64-sv39
+<span class="b c14">      //\         UPTIME:    </span>0h 0m 0s
+<span class="b c14">   ___V_/_____    PACKAGES:  </span>11 (shell builtins)
+<span
+class="b c14">      ||          MEMORY:    </span>524 KiB / 131072 KiB (0.3%)
+<span class="b c14">      ||          DISK:      </span>0 KiB / 0 KiB (0%)
+
+&gt;&gt;&gt; proclist
+
+List of Processes:
+
+	PID 0:	NULL
+	PID 2:	hunter
+	PID 3:	uart reader
+	PID 4:	uart writer
+	PID 5:	init
+	PID 6:	rio_shell
+
+&gt;&gt;&gt; shutdown
+</pre>
+<figcaption class="caption">Captured from RIO commit
+<a href="https://github.com/AtesIsf/Rio/commit/2e2b74f">2e2b74f</a>,
+2026-12-09. Even this terminal uses my foot colour scheme (Kanagawa
+Dragon), like the rest of the site.</figcaption>
+</figure>
+<!-- rio:end -->
+<section>
 <h2>Now</h2>
-<p>Working on <a href="https://github.com/AtesIsf/Rio">RIO</a>, a 64-bit RISC-V OS kernel in C and Assembly.</p>
+<p>Working on <a href="https://github.com/AtesIsf/Rio">RIO</a>, a 64-bit
+RISC-V OS kernel in C and Assembly.</p>
 <p>As an undergraduate <a href="research.html">research assistant</a> under
 Prof. Midhul Vuppalapati, adding Sv39 paging and user/kernel isolation to RIO
 for research on virtual memory correctness and datacenter operating
 systems.</p>
 </section>
-<hr>
-<p>Junior at Purdue University, John Martinson Honors College<span class="sub">Graduating May 2028 · Seeking a Summer 2027 internship</span></p>
+<section>
+<h2>Education</h2>
+<p>Junior at Purdue University, John Martinson Honors College.
+<span class="sub">Graduating May 2028. Seeking a Summer 2027
+internship.</span></p>
 <ul>
-<li>B.S. in Computer Science (Honors)<span class="sub">Concentration in Systems Software</span></li>
-<li>B.S. in Economics<span class="sub">Concentration in Mathematical Economics</span></li>
+<li>B.S. in Computer Science (Honors)<span class="sub">Concentration in
+Systems Software</span></li>
+<li>B.S. in Economics<span class="sub">Concentration in Mathematical
+Economics</span></li>
 <li>Minor in Mathematics</li>
 </ul>
-<hr>
-<p class="label"><strong>Interests</strong></p>
+</section>
+<section>
+<h2>Interests</h2>
 <ul>
 <li>Operating Systems</li>
 <li>Systems Software</li>
-<li>Agentic Workflows (<a href="https://github.com/AtesIsf/agent-skills">See my custom agent setups</a>)</li>
+<li>Agentic Workflows (<a href="https://github.com/AtesIsf/agent-skills">See
+my custom agent setups</a>)</li>
 <li>How Digital Systems Affect the Global Economy</li>
 </ul>
+</section>
 </main>
 <footer>
 <p>&copy; Ateş İsfendiyaroğlu</p>

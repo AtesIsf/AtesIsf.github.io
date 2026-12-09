@@ -4,86 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects - Ateş İsfendiyaroğlu</title>
-<meta name="description" content="Projects by Ateş İsfendiyaroğlu: RIO (RISC-V kernel), Monetary-Sim, chat-cli and more.">
+<meta name="description"
+content="Projects by Ateş İsfendiyaroğlu: RIO (RISC-V kernel), Monetary-Sim,
+chat-cli and more.">
 <meta property="og:title" content="Projects - Ateş İsfendiyaroğlu">
-<meta property="og:description" content="Projects by Ateş İsfendiyaroğlu: RIO (RISC-V kernel), Monetary-Sim, chat-cli and more.">
+<meta property="og:description"
+content="Projects by Ateş İsfendiyaroğlu: RIO (RISC-V kernel), Monetary-Sim,
+chat-cli and more.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/palette.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="side">
+<p class="name">Ateş İsfendiyaroğlu</p>
+<p class="role">Systems software. Purdue CS + Economics.</p>
+<p class="intern">Open to Summer 2027 internships</p>
+<ul class="links">
+<li><a href="https://github.com/AtesIsf">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
+<li><a href="assets/files/resume.pdf">Resume</a></li>
+<li><a href="mailto:aisfendi@purdue.edu">Email</a></li>
+</ul>
 <nav aria-label="Main">
 <a href="index.html">Home</a>
 <a href="projects.html" aria-current="page">Projects</a>
 <a href="research.html">Research</a>
-<a href="setup.html">Setup <img src="assets/img/linux.png" alt="" class="nav-icon" width="41" height="48"></a>
+<a href="setup.html">Setup
+<img src="assets/img/linux.png" alt="" class="nav-icon"
+width="41" height="48"></a>
 <a href="writing.html">Writing</a>
 </nav>
 </header>
-<main>
+<main id="main">
 <h1>Projects</h1>
-<article>
-<div class="item-head"><h2>RIO <span class="tag">In progress</span></h2><time datetime="2026-09">Sep 2026 – Present</time></div>
-<p>64-bit RISC-V OS kernel in C and Assembly. Boots on QEMU's virt machine
-with no firmware: its own boot code configures machine mode, delegates traps,
-and drops into supervisor mode. Timer interrupts drive a trap dispatcher that
-preempts processes under a priority scheduler with context switching.
-Processes synchronize with semaphores and sleep on a delta queue, and memory
-comes from a bitmap-based page allocator that hands out contiguous multi-page
-regions. User processes run in U-mode, each in its own Sv39 address space,
-and enter the kernel through an assembly trap vector and ecall syscalls.
-Killed processes become zombies that a high-priority reaper, the hunter,
-frees along with their memory and page tables. A bare-metal test suite
-runs headless under QEMU and powers the VM off when done.</p>
-<p class="stack">~4,700 lines (~6,900 with tests) · 13 test suites across
-12 subsystems</p>
-<p class="stack">Stack: C, Assembly, QEMU, Docker/Podman</p>
-<p><a href="https://github.com/AtesIsf/Rio">Repository</a></p>
+<article class="featured">
+<h2>RIO</h2>
+<p class="meta"><time datetime="2026-09">Sep 2026 – Present</time>
+<span class="tag">In progress</span></p>
+<p>A 64-bit RISC-V OS kernel in C and Assembly that boots on QEMU's virt
+machine and runs user processes in isolated address spaces.</p>
+<ul>
+<li>Boots without firmware: its own boot code configures machine mode,
+delegates traps, and drops into supervisor mode.</li>
+<li>Preemptive priority scheduler: timer interrupts drive a trap dispatcher
+with context switching. Processes synchronize with semaphores and sleep on a
+delta queue.</li>
+<li>Per-process Sv39 address spaces: user processes run in U-mode and enter
+the kernel through an assembly trap vector and ecall syscalls. Memory comes
+from a bitmap-based page allocator that hands out contiguous multi-page
+regions.</li>
+<li>The hunter reaper: killed processes become zombies that a high-priority
+reaper frees along with their memory and page tables.</li>
+<li>Bare-metal test suite: runs headless under QEMU and powers the VM off
+when done.</li>
+</ul>
+<dl>
+<dt>Size</dt><dd>~4,700 lines (~6,900 with tests)</dd>
+<dt>Tests</dt><dd>13 test suites across 12 subsystems</dd>
+<dt>Stack</dt><dd>C, Assembly, QEMU, Docker/Podman</dd>
+<dt>Repository</dt>
+<dd><a href="https://github.com/AtesIsf/Rio">github.com/AtesIsf/Rio</a></dd>
+</dl>
 </article>
 <article>
-<div class="item-head"><h2>Monetary-Sim</h2>
-<time datetime="2026-05">May 2026 – Jun 2026</time></div>
+<h2>Monetary-Sim</h2>
+<p class="meta"><time datetime="2026-05">May 2026 – Jun 2026</time></p>
 <p>Agent-based simulation of monetary policy in Go. Goroutines parallelize
 10,000+ agents for a 1.65x speedup over a sequential run. Thread-safe ledger
 and bank guarded by mutexes, verified by money-conservation invariant tests.
 Buffered CSV recording with pandas/Matplotlib visualizations.</p>
-<p class="stack">Stack: Go, Python</p>
-<p><a href="https://github.com/AtesIsf/Monetary-Sim">Repository</a></p>
+<p class="entry-links">
+<span class="stack">Stack: Go, Python</span>
+<a href="https://github.com/AtesIsf/Monetary-Sim">Repository</a>
+</p>
 </article>
 <article>
-<div class="item-head"><h2>syringe.nvim</h2><time datetime="2026-06">Jun 2026</time></div>
-<p>Neovim plugin that refactors a selected code range in place using Google Antigravity's agentic CLI. Runs asynchronously without blocking the editor, strips the model's prose so only code is inserted, and keeps its target range valid while you edit elsewhere in the file.</p>
-<p class="stack">Stack: Lua</p>
-<p><a href="https://github.com/AtesIsf/syringe.nvim">Repository</a></p>
+<h2>syringe.nvim</h2>
+<p class="meta"><time datetime="2026-06">Jun 2026</time></p>
+<p>Neovim plugin that refactors a selected code range in place using Google
+Antigravity's agentic CLI. Runs asynchronously without blocking the editor,
+strips the model's prose so only code is inserted, and keeps its target range
+valid while you edit elsewhere in the file.</p>
+<p class="entry-links">
+<span class="stack">Stack: Lua</span>
+<a href="https://github.com/AtesIsf/syringe.nvim">Repository</a>
+</p>
 </article>
 <article>
-<div class="item-head"><h2>chat-cli</h2>
-<time datetime="2025-10">Oct 2025 – Mar 2026</time></div>
+<h2>chat-cli</h2>
+<p class="meta"><time datetime="2025-10">Oct 2025 – Mar 2026</time></p>
 <p>Peer-to-peer CLI chat in C with direct TLS messaging; the lookup server
 only handles peer discovery and never relays messages. Lookup server built on
 Berkeley Sockets with an open-addressed hash table. Trust-on-first-use (TOFU)
 peer authentication pinning SHA-256 certificate fingerprints in SQLite.</p>
-<p class="stack">Stack: C, OpenSSL, SQLite, Docker</p>
-<p><a href="https://github.com/AtesIsf/chat-cli">Repository</a></p>
+<p class="entry-links">
+<span class="stack">Stack: C, OpenSSL, SQLite, Docker</span>
+<a href="https://github.com/AtesIsf/chat-cli">Repository</a>
+</p>
 </article>
 <article>
-<div class="item-head"><h2>Simple-OS</h2><time datetime="2024-08">Aug 2024</time></div>
+<h2>Simple-OS</h2>
+<p class="meta"><time datetime="2024-08">Aug 2024</time></p>
 <p>Small x86 assembly operating system, an early step toward RIO.</p>
-<p class="stack">Stack: Assembly</p>
-<p><a href="https://github.com/AtesIsf/Simple-OS">Repository</a></p>
+<p class="entry-links">
+<span class="stack">Stack: Assembly</span>
+<a href="https://github.com/AtesIsf/Simple-OS">Repository</a>
+</p>
 </article>
 <article>
-<div class="item-head"><h2>snake-ai</h2>
-<time datetime="2024-05">May 2024 – Jun 2024</time></div>
+<h2>snake-ai</h2>
+<p class="meta"><time datetime="2024-05">May 2024 – Jun 2024</time></p>
 <p>Snake AI with a neural network built from scratch, evolved by a genetic
 algorithm (elitism, roulette-wheel selection), reaching 26 apples by
 generation 50. Real-time Raylib GUI renders each 15-snake generation.</p>
-<p class="stack">Stack: Rust, Raylib</p>
-<p><a href="https://github.com/AtesIsf/snake-ai">Repository</a></p>
+<p class="entry-links">
+<span class="stack">Stack: Rust, Raylib</span>
+<a href="https://github.com/AtesIsf/snake-ai">Repository</a>
+</p>
 </article>
-<p>Older and smaller projects are on <a href="https://github.com/AtesIsf">GitHub</a>.</p>
+<p>Older and smaller projects are on
+<a href="https://github.com/AtesIsf">GitHub</a>.</p>
 </main>
 <footer>
 <p>&copy; Ateş İsfendiyaroğlu</p>

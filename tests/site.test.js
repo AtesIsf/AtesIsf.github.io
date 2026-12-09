@@ -1,0 +1,52 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.join(__dirname, "..");
+const pages = ["index", "projects", "research", "setup", "writing"]
+  .map((n) => n + ".html");
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const side = (h) => h.match(/<header class="side">[\s\S]*?<\/header>/)[0];
+
+test("sidebar is identical except aria-current, once, on own link", () => {
+  const strip = (s) => s.replace(' aria-current="page"', "");
+  const base = strip(side(read(pages[0])));
+  for (const p of pages) {
+    const s = side(read(p));
+    assert.equal(strip(s), base, p);
+    const cur = s.match(/aria-current/g) || [];
+    assert.equal(cur.length, 1, p);
+    assert.ok(s.includes(`<a href="${p}" aria-current="page">`), p);
+  }
+});
+
+test("local href/src resolve", () => {
+  for (const p of pages) {
+    const h = read(p);
+    for (const m of h.matchAll(/(?:href|src)\s*=\s*"([^"]*)"/g)) {
+      const u = m[1];
+      if (/^(https?:|mailto:|#)/.test(u)) continue;
+      assert.ok(fs.existsSync(path.join(root, u.split("#")[0])), `${p}: ${u}`);
+    }
+  }
+});
+
+test("no ' · ' or ' | ' in visible text", () => {
+  for (const p of pages) {
+    const text = read(p).replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/<(script|style)[\s\S]*?<\/\1>/g, "")
+      .replace(/<[^>]*>/g, "");
+    assert.ok(!/ [·|] /.test(text), p);
+  }
+});
+
+test("touched files have no line over 80 columns", () => {
+  const files = [...pages, "assets/css/palette.css", "assets/css/style.css",
+    "scripts/update-rio.sh", "scripts/drive.js", "scripts/ansi2html.js",
+    "tests/site.test.js", "tests/ansi2html.test.js", "tests/rio.test.js"];
+  for (const f of files) {
+    read(f).split("\n").forEach((l, i) =>
+      assert.ok([...l].length <= 80, `${f}:${i + 1} is ${[...l].length}`));
+  }
+});
