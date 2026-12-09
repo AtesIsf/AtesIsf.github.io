@@ -1,26 +1,28 @@
-// Drives RIO under QEMU in a container: waits for the prompt, sends each
-// command, then "shutdown". Usage: drive.js <rio-dir> [engine]
+// Runs an ELF under QEMU in a container and prints its console bytes
+// (CRLF folded to LF). With commands, waits for each ">>> " prompt and
+// sends the next command; without, just runs to power-off.
+// Usage: drive.js <rio-dir> <engine> <elf> [command...]
 const { spawn } = require("node:child_process");
 
-const [dir, engine = "podman"] = process.argv.slice(2);
-const CMDS = ["?", "fetch", "proclist"];
+const [dir, engine, elf, ...cmds] = process.argv.slice(2);
 const PROMPT = ">>> ";
 const TIMEOUT_MS = 70000;
 
 const p = spawn(engine, ["run", "--rm", "-i", "-v", `${dir}:/rio`, "rio",
   "timeout", "-k", "5", "60", "qemu-system-riscv64", "-machine", "virt",
-  "-bios", "none", "-kernel", "rio.elf", "-nographic"],
+  "-bios", "none", "-kernel", elf, "-nographic"],
   { stdio: ["pipe", "pipe", "inherit"] });
 
 let out = "";
 let seen = 0;
-let queue = [...CMDS, "shutdown"];
+const queue = [...cmds];
 const timer = setTimeout(() => {
   console.error("drive.js: timeout");
   p.kill("SIGTERM");
   process.exitCode = 1;
 }, TIMEOUT_MS);
 
+if (!cmds.length) p.stdin.end();
 p.stdout.setEncoding("utf8");
 p.stdout.on("data", (d) => {
   out += d;
@@ -33,9 +35,5 @@ p.stdout.on("data", (d) => {
 p.on("close", (code) => {
   clearTimeout(timer);
   if (code !== 0 || queue.length) process.exitCode = 1;
-  // Drop QEMU noise after the shutdown echo and normalise line endings.
-  const i = out.lastIndexOf("shutdown");
-  if (i >= 0) out = out.slice(0, i + "shutdown".length);
-  out = out.replace(/\r\n?/g, "\n").replace(/^\n+/, "");
-  process.stdout.write(out + "\n");
+  process.stdout.write(out.replace(/\r\n?/g, "\n"));
 });

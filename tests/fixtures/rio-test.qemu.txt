@@ -1,0 +1,40 @@
+============================
+    RIO KERNEL TEST SUITE   
+============================
+
+[+] Subsystem Unit Tests:
+  [EXPECTED] 513 dots from a priority-100 printer:
+.................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+  [EXPECTED] page fault below: U-mode store to kernel memory
+
+Page Fault:
+	Occurred at: 0xc0001542
+	Cause: 0x8001e018
+  [EXPECTED] U-mode write() prints kid, no [LEAK] line:
+kid
+
+  [EXPECTED] echo of the injected 'o':
+o
+
+  [EXPECTED] process table:
+
+List of Processes:
+
+	PID 0:	NULL
+	PID 1:	kmain
+	PID 2:	hunter
+	PID 3:	uart_reader
+	PID 4:	uart_writer
+	PID 5:	init
+	PID 6:	usys
+
+
+
+============================
+    TEST RESULT SUMMARY    
+============================
+  Verified Invariants:	134
+  Defects Exposed:	0
+============================
+  [RUN] null process dispatch (a hang here is a defect)
+  [RUN] U-mode create() with 1 arg (a panic here is a defect)

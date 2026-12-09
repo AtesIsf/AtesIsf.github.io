@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# Rebuilds RIO, replays a scripted session, and splices the transcript
-# into index.html between the rio:begin / rio:end markers.
+# Rebuilds RIO, copies the ELFs to where the site and tests read them,
+# regenerates the QEMU golden files, splices the transcript into index.html
+# between the rio:begin / rio:end markers, and runs the tests.
+#   assets/rio/rio.elf                   served to the browser emulator
+#   tests/fixtures/rio-test.elf          the kernel's own test suite
+#   tests/fixtures/*.qemu.txt            console bytes from real QEMU
 set -euo pipefail
 
 SITE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -8,7 +12,7 @@ RIO_DIR="$(cd "${RIO_DIR:-$SITE/../rio}" && pwd)"
 ENGINE="$(command -v podman || command -v docker || true)"
 [ -n "$ENGINE" ] || { echo "Error: podman/docker not found" >&2; exit 1; }
 
-"$ENGINE" run --rm -v "$RIO_DIR":/rio rio make build
+"$ENGINE" run --rm -v "$RIO_DIR":/rio rio make build test-build
 
 desc="$(git -C "$RIO_DIR" describe --always --dirty --exclude='*')"
 hash="${desc%-dirty}"
@@ -23,8 +27,19 @@ done
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-node "$SITE/scripts/drive.js" "$RIO_DIR" "$(basename "$ENGINE")" \
-  > "$tmp/raw.txt"
+engine="$(basename "$ENGINE")"
+drive() { node "$SITE/scripts/drive.js" "$RIO_DIR" "$engine" "$@"; }
+mapfile -t cmds < "$SITE/tests/fixtures/session.cmds"
+drive rio.elf "${cmds[@]}" > "$tmp/session.txt" ||
+  { echo "Error: rio.elf session failed under QEMU" >&2; exit 1; }
+drive rio-test.elf > "$tmp/rio-test.txt" ||
+  { echo "Error: rio-test.elf failed under QEMU (see its output)" >&2
+    cat "$tmp/rio-test.txt" >&2; exit 1; }
+# boot golden: everything up to and including the first prompt
+node -e 'const s = require("fs").readFileSync(0, "utf8");
+  process.stdout.write(s.slice(0, s.indexOf(">>> ") + 4))' \
+  < "$tmp/session.txt" > "$tmp/boot.txt"
+sed '/./,$!d' "$tmp/session.txt" > "$tmp/raw.txt" # drop leading blank lines
 {
   echo '<!-- rio:begin -->'
   echo '<figure>'
@@ -47,6 +62,11 @@ awk -v blk="$tmp/block.html" '
 cat "$tmp/index.html" > "$SITE/index.html"
 
 mkdir -p "$SITE/assets/rio"
+cp "$RIO_DIR/rio.elf" "$SITE/assets/rio/rio.elf"
+cp "$RIO_DIR/rio-test.elf" "$SITE/tests/fixtures/rio-test.elf"
+cp "$tmp/session.txt" "$SITE/tests/fixtures/session.qemu.txt"
+cp "$tmp/rio-test.txt" "$SITE/tests/fixtures/rio-test.qemu.txt"
+cp "$tmp/boot.txt" "$SITE/tests/fixtures/rio-boot.qemu.txt"
 printf '{"commit": "%s", "date": "%s"}\n' "$desc" "$date" \
   > "$SITE/assets/rio/version.json"
 

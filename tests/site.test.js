@@ -44,7 +44,13 @@ test("no ' · ' or ' | ' in visible text", () => {
 test("touched files have no line over 80 columns", () => {
   const files = [...pages, "assets/css/palette.css", "assets/css/style.css",
     "scripts/update-rio.sh", "scripts/drive.js", "scripts/ansi2html.js",
-    "tests/site.test.js", "tests/ansi2html.test.js", "tests/rio.test.js"];
+    "scripts/build-riscv-tests.sh", "tests/site.test.js",
+    "tests/ansi2html.test.js", "tests/rio.test.js", "tests/run-elf.js",
+    "tests/riscv-skip.js", "tests/riscv-tests.test.js",
+    "tests/emu-rio.test.js", "tests/emu-units.test.js",
+    "tests/emu-qemu.test.js",
+    ...fs.readdirSync(path.join(root, "assets/rio/emu"))
+      .map((f) => "assets/rio/emu/" + f)];
   for (const f of files) {
     read(f).split("\n").forEach((l, i) =>
       assert.ok([...l].length <= 80, `${f}:${i + 1} is ${[...l].length}`));
