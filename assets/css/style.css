@@ -116,6 +116,10 @@ footer { padding: 1rem 0 1rem; color: var(--subtle); }
   color: var(--s-fg); border: 1px solid var(--s-ac);
 }
 .shot img { display: block; }
+.shot a.full { display: block; cursor: zoom-in; }
+.shot img:fullscreen {
+  object-fit: contain; background: var(--s-bg); cursor: default;
+}
 .shot figcaption { padding: .5rem .75rem; font-size: .875rem; }
 .shot b { color: var(--s-ac); }
 .shot-nav { display: flex; gap: .75rem; margin: .75rem 0 1rem; }
