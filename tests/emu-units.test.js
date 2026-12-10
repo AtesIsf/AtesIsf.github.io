@@ -31,9 +31,9 @@ function run(words, n = 2000) {
 }
 
 test("an unmodelled CSR is EmuUnsupported with pc and csr", () => {
-  assert.throws(() => run([csr(2, 10, 0x7a5, 0)]), (e) =>
-    e instanceof EmuUnsupported && e.csr === 0x7a5 && e.pc === 0x80000000 &&
-    /0x7a5/.test(e.message));
+  assert.throws(() => run([csr(2, 10, 0x747, 0)]), (e) =>
+    e instanceof EmuUnsupported && e.csr === 0x747 && e.pc === 0x80000000 &&
+    /0x747/.test(e.message));
 });
 
 test("a floating-point instruction is EmuUnsupported", () => {

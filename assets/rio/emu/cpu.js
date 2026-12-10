@@ -12,7 +12,8 @@
 //    error naming the pc and the instruction / CSR / address, so a RIO
 //    update that needs new hardware fails loudly instead of misbehaving.
 // Not modelled (and not enforced): PMP (pmpcfg0/pmpaddr0 are stored only),
-// the CLINT, hardware performance counters (read as zero).
+// the CLINT, hardware performance counters (read as zero), debug triggers
+// (present but always "no trigger", so breakpoints never fire).
 
 import { Trap, Mmu } from "./mmu.js";
 import { expandC, RVC_FP } from "./rvc.js";
@@ -41,7 +42,10 @@ const ADUE = 1n << 61n;
 const S_INTS = 0x222; // SSIP | STIP | SEIP
 const STCE = 1n << 63n;
 const MASK64 = (1n << 64n) - 1n;
-const ILLEGAL_CSRS = new Set([0x744, 0x310]); // no Smrnmi / RV32 mstatush
+// no Smrnmi, RV32 mstatush, or the optional Sdtrig tcontrol
+const ILLEGAL_CSRS = new Set([0x744, 0x310, 0x7a5]);
+// Sdtrig with no usable triggers: tselect/tdata1-3 read 0, ignore writes
+const TRIGGER_CSRS = (a) => a >= 0x7a0 && a <= 0x7a3;
 
 const hpm = (a) => (a >= 0xb03 && a <= 0xb1f) || (a >= 0xc03 && a <= 0xc1f) ||
   (a >= 0x323 && a <= 0x33f);
@@ -331,6 +335,7 @@ export class Cpu {
           p < 1 && !(this.scounteren >> (a & 31) & 1))) throw this.ill();
       return 0n;
     }
+    if (TRIGGER_CSRS(a)) return 0n;
     if (ILLEGAL_CSRS.has(a)) throw this.ill();
     throw new EmuUnsupported(`unsupported CSR 0x${a.toString(16)} at pc=0x` +
       this.pc.toString(16), { pc: this.pc, csr: a });
@@ -379,7 +384,10 @@ export class Cpu {
       case 0xb02: // the write itself does not count
         this.inOff = Number(BigInt.asIntN(53, v)) - this.instret() - 1;
         break;
-      default: if (!hpm(a)) throw new Error(`csrWrite 0x${a.toString(16)}`);
+      default:
+        if (!hpm(a) && !TRIGGER_CSRS(a)) {
+          throw new Error(`csrWrite 0x${a.toString(16)}`);
+        }
     }
     this.brk = true; // enables or pending bits may have changed
   }
