@@ -95,13 +95,31 @@ test("a real machine renders the fetch output", () => {
   assert.equal(m.powered, false);
 });
 
+const fakeMachine = (calls, clock) => {
+  const m = { powered: true, onOutput(cb) { m.out = cb; },
+    step: () => { calls.push(clock.t); clock.t += 5; } };
+  return m;
+};
+
 test("idle runner skips seven frames out of eight", () => {
-  let t = 0;
+  const clock = { t: 0 };
   const calls = [];
-  const m = { powered: true, onOutput() {},
-    step: () => { calls.push(t); t += 5; } };
-  const run = new Runner(m, new Screen(), () => t);
-  t = 10000; // quiet for 10 s
-  for (let i = 0; i < 8; i++) { run.frame(i * 16); t += 1; }
+  const m = fakeMachine(calls, clock);
+  const run = new Runner(m, new Screen(), () => clock.t);
+  m.out(62); // RIO printed something, then went quiet
+  clock.t = 10000; // quiet for 10 s
+  let t = clock.t;
+  for (let i = 0; i < 8; i++) { run.frame(i * 16); clock.t = ++t; }
   assert.ok(calls.length > 0 && calls.length < 8, String(calls.length));
+});
+
+test("runner never idles before RIO's first output (slow boot)", () => {
+  const clock = { t: 0 };
+  const calls = [];
+  const run = new Runner(fakeMachine(calls, clock), new Screen(),
+    () => clock.t);
+  clock.t = 10000; // 10 s of booting with nothing printed yet
+  assert.equal(run.idle(), false);
+  for (let i = 0; i < 8; i++) run.frame(i * 16);
+  assert.equal(calls.length > 8, true, String(calls.length));
 });

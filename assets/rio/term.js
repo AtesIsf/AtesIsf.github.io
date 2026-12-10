@@ -107,8 +107,10 @@ export const textBytes = (s) =>
 
 // Drives a machine into a screen. RIO busy-polls (no wfi), so once the
 // console has been quiet for 3 s and nothing was typed, it runs only every
-// 8th frame at a 2 ms budget. shortcut: this also slows RIO's `sleep`; fix
-// by detecting the sleeping state if that ever matters.
+// 8th frame at a 2 ms budget. It never idles before RIO's first output:
+// a slow phone (Low Power Mode) needs more than 3 s just to boot.
+// shortcut: idling also slows RIO's `sleep`; fix by detecting the sleeping
+// state if that ever matters.
 // shortcut: LibreWolf's resist-fingerprinting rounds performance.now() to
 // 16.7 ms, so a budget really runs up to the next tick (~10 ms measured);
 // upgrade to counting instructions per frame if that load matters.
@@ -118,7 +120,7 @@ export class Runner {
     this.screen = screen;
     this.now = now;
     this.dirty = true;
-    this.active = now();
+    this.active = Infinity; // set by the first output or input
     this.prev = null; // previous frame timestamp
     this.n = 0;
     machine.onOutput((b) => {
