@@ -49,10 +49,19 @@ test("touched files have no line over 80 columns", () => {
     "tests/riscv-skip.js", "tests/riscv-tests.test.js",
     "tests/emu-rio.test.js", "tests/emu-units.test.js",
     "tests/emu-qemu.test.js",
+    "tests/term.test.js", "assets/rio/term.js", "assets/rio/ansi.js",
     ...fs.readdirSync(path.join(root, "assets/rio/emu"))
       .map((f) => "assets/rio/emu/" + f)];
   for (const f of files) {
     read(f).split("\n").forEach((l, i) =>
       assert.ok([...l].length <= 80, `${f}:${i + 1} is ${[...l].length}`));
   }
+});
+
+test("home: boot script is inline, loads nothing before the click", () => {
+  const h = read("index.html");
+  assert.equal((h.match(/<script/g) || []).length, 1);
+  assert.ok(!/<script[^>]*src=/.test(h));
+  assert.ok(h.includes('import("./assets/rio/term.js")'));
+  assert.ok(h.indexOf("<script") > h.indexOf("<!-- rio:end -->"));
 });

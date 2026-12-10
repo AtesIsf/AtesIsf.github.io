@@ -105,6 +105,22 @@ List of Processes:
 Dragon), like the rest of the site.</figcaption>
 </figure>
 <!-- rio:end -->
+<script>
+// Nothing emulator-related loads until the button is clicked (or #boot).
+const fig = document.querySelector("figure");
+const btn = document.createElement("button");
+btn.textContent = "Boot RIO";
+btn.onclick = () => {
+  btn.disabled = true;
+  import("./assets/rio/term.js")
+    .then((m) => m.boot(fig.querySelector("pre"), btn))
+    .catch((e) => { btn.textContent = "Boot failed: " + e.message +
+      ". Reload the page to try again."; })
+    .finally(() => { btn.disabled = false; });
+};
+fig.after(btn);
+if (location.hash === "#boot") btn.click();
+</script>
 <section>
 <h2>Now</h2>
 <p>Working on <a href="https://github.com/AtesIsf/Rio">RIO</a>, a 64-bit

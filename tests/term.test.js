@@ -1,0 +1,107 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { Machine, instructionClock } from "../assets/rio/emu/machine.js";
+import { Screen, Runner, keyBytes, textBytes } from "../assets/rio/term.js";
+
+const E = "\x1b";
+const key = (key, o = {}) => keyBytes({ key, ...o });
+
+test("text, CR, LF and colours", () => {
+  const s = new Screen();
+  s.write(`a${E}[0;1;96mb${E}[0mc\r\nd`);
+  assert.equal(s.text(), "abc\nd");
+  assert.equal(s.html(),
+    'a<span class="b c14">b</span>c\nd<span class="cur"> </span>');
+});
+
+test("escape sequences split across writes", () => {
+  const s = new Screen();
+  for (const ch of `${E}[91mX${E}[0mY`) s.write(ch);
+  assert.match(s.html(), /^<span class="c9">X<\/span>Y/);
+});
+
+test("html is escaped", () => {
+  const s = new Screen();
+  s.write('<b>&"');
+  assert.ok(s.html().startsWith("&lt;b&gt;&amp;&quot;"));
+});
+
+test("RIO's backspace echo erases a character", () => {
+  const s = new Screen();
+  s.write("fetx\b \b");
+  s.write("ch");
+  assert.equal(s.text(), "fetch");
+});
+
+test("clear screen and home", () => {
+  const s = new Screen();
+  s.write(`one\r\ntwo\r\n${E}[2J${E}[Hnew`);
+  assert.equal(s.text(), "new");
+  assert.equal(s.lines.length, 1);
+});
+
+test("tab advances to a multiple of 8", () => {
+  const s = new Screen();
+  s.write("ab\tc");
+  assert.equal(s.text(), "ab      c");
+});
+
+test("scrollback is capped, newest lines kept", () => {
+  const s = new Screen(5);
+  for (let i = 0; i < 20; i++) s.write(`l${i}\r\n`);
+  assert.equal(s.lines.length, 5);
+  assert.equal(s.text(), "l16\nl17\nl18\nl19\n");
+});
+
+test("key mapping", () => {
+  assert.equal(key("a"), "a");
+  assert.equal(key(" "), " ");
+  assert.equal(key("Enter"), "\r");
+  assert.equal(key("Backspace"), "\x7f");
+  assert.deepEqual(textBytes(key("Backspace")), [127]);
+  assert.equal(key("@", { ctrlKey: true, altKey: true,
+    getModifierState: (m) => m === "AltGraph" }), "@");
+  assert.equal(key("a", { ctrlKey: true }), null);
+  assert.equal(key("r", { metaKey: true }), null);
+  assert.equal(key("x", { altKey: true }), null);
+  for (const k of ["Tab", "Shift", "ArrowUp", "F5", "é"]) {
+    assert.equal(key(k), null, k);
+  }
+});
+
+test("paste bytes: newline becomes CR, non-ASCII dropped", () => {
+  assert.deepEqual(textBytes("a\nb\r\né"), [97, 13, 98, 13]);
+});
+
+test("a real machine renders the fetch output", () => {
+  const elf = readFileSync(
+    fileURLToPath(new URL("../assets/rio/rio.elf", import.meta.url)));
+  const m = new Machine({ elf, clock: instructionClock() });
+  const screen = new Screen();
+  const run = new Runner(m, screen, () => performance.now());
+  const until = (s) => {
+    for (let i = 0; i < 400 && !screen.text().includes(s); i++) run.frame();
+    assert.ok(screen.text().includes(s), `never saw ${s}`);
+  };
+  until(">>> ");
+  run.input(textBytes("fetch\r"));
+  until("shell@rio");
+  assert.match(screen.html(), /<span class="b c14">/);
+  assert.equal(run.idle(), false);
+  run.input(textBytes("shutdown\r"));
+  for (let i = 0; i < 100 && m.powered; i++) run.frame();
+  assert.equal(m.powered, false);
+});
+
+test("idle runner skips seven frames out of eight", () => {
+  let t = 0;
+  const calls = [];
+  const m = { powered: true, onOutput() {},
+    step: () => { calls.push(t); t += 5; } };
+  const run = new Runner(m, new Screen(), () => t);
+  t = 10000; // quiet for 10 s
+  for (let i = 0; i < 8; i++) { run.frame(i * 16); t += 1; }
+  assert.ok(calls.length > 0 && calls.length < 8, String(calls.length));
+});
