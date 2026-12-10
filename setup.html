@@ -74,25 +74,22 @@ framed in its own colorscheme.</p>
 aria-label="Desktop screenshots, newest first">
 <figure class="shot"
 style="--s-bg: #181616; --s-fg: #c5c9c5; --s-ac: #c4b28a">
-<a href="assets/img/rice-dec2026.webp" class="full">
 <img src="assets/img/rice-dec2026.webp" width="1600" height="1067"
-alt="Screenshot of my current Gentoo desktop"></a>
+alt="Screenshot of my current Gentoo desktop">
 <figcaption><b>Kanagawa Dragon</b>: Gentoo, December 2026
 (current)</figcaption>
 </figure>
 <figure class="shot"
 style="--s-bg: #191724; --s-fg: #e0def4; --s-ac: #c4a7e7">
-<a href="assets/img/rice-nov2026.webp" class="full">
 <img src="assets/img/rice-nov2026.webp" width="1600" height="1067"
-loading="lazy" alt="Screenshot of my Gentoo desktop from November 2026"></a>
+loading="lazy" alt="Screenshot of my Gentoo desktop from November 2026">
 <figcaption><b>Rosé Pine</b>: Gentoo, November 2026</figcaption>
 </figure>
 <figure class="shot"
 style="--s-bg: #282828; --s-fg: #d4be98; --s-ac: #e78a4e">
-<a href="assets/img/rice2.webp" class="full">
 <img src="assets/img/rice2.webp" width="1600" height="1067"
 loading="lazy"
-alt="Screenshot of my old EndeavourOS desktop from May 2025"></a>
+alt="Screenshot of my old EndeavourOS desktop from May 2025">
 <figcaption><b>Gruvbox Material</b>: EndeavourOS, May 2025</figcaption>
 </figure>
 </div>
@@ -112,18 +109,6 @@ const mk = (label, dir) => {
   return b;
 };
 const newer = mk("Newer", -1), older = mk("Older", 1);
-// Full screen: the current shot, or one clicked directly. Where the API
-// is missing (iPhone Safari) the links just open the image file.
-const full = (img) => img.requestFullscreen().catch(() => {});
-if (document.fullscreenEnabled) {
-  const cur = () => strip.querySelectorAll(".shot img")[
-    Math.round(strip.scrollLeft / strip.clientWidth)];
-  const fs = mk("Full screen", 0);
-  fs.onclick = () => full(cur());
-  strip.querySelectorAll("a.full").forEach((a) => {
-    a.onclick = (e) => { e.preventDefault(); full(a.firstElementChild); };
-  });
-}
 const sync = () => {
   newer.disabled = strip.scrollLeft < 8;
   older.disabled =
