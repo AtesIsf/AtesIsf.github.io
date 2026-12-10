@@ -9,7 +9,7 @@ export function sgr(state, params) {
   const ps = (params || "0").split(";").map(Number);
   for (let k = 0; k < ps.length; k++) {
     const p = ps[k];
-    if (p === 38 || p === 48) k += ps[k + 1] === 5 ? 2 : 4; // drop colour
+    if (p === 38 || p === 48) k += ps[k + 1] === 5 ? 2 : 4; // drop color
     else if (p === 0) { state.bold = false; state.fg = null; }
     else if (p === 1) state.bold = true;
     else if (p === 22) state.bold = false;

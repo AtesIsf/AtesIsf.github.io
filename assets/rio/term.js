@@ -204,9 +204,11 @@ export async function boot(pre, btn) {
     pre.innerHTML = screen.html();
     pre.scrollTop = pre.scrollHeight;
   };
-  const stop = (msg) => {
+  // clean: wipe the screen first, like `clear && echo msg`
+  const stop = (msg, clean = false) => {
     running = false;
-    screen.write(`\r\n${msg}\r\n`);
+    if (clean) screen.clear();
+    screen.write(`${clean ? "" : "\r\n"}${msg}\r\n`);
     run.dirty = true;
     draw();
     btn.textContent = "Boot again";
@@ -226,7 +228,7 @@ export async function boot(pre, btn) {
   const start = () => {
     const machine = new Machine({ elf, clock: realTimeClock() });
     run = new Runner(machine, screen);
-    machine.onPowerOff(() => stop("RIO powered off."));
+    machine.onPowerOff(() => stop("RIO powered off.", true));
     running = true;
     btn.textContent = "Reset";
     draw();

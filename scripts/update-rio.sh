@@ -48,8 +48,9 @@ sed '/./,$!d' "$tmp/session.txt" > "$tmp/raw.txt" # drop leading blank lines
   echo '</pre>'
   echo '<figcaption class="caption">Captured from RIO commit'
   echo "<a href=\"https://github.com/AtesIsf/Rio/commit/$hash\">$desc</a>,"
-  echo "$date. Even this terminal uses my foot colour scheme (Kanagawa"
-  echo 'Dragon), like the rest of the site.</figcaption>'
+  echo "$date. Just like the site itself, even this terminal uses my"
+  echo 'colorscheme! (see <a href="setup.html">Setup</a> for more'
+  echo 'info)</figcaption>'
   echo '</figure>'
   echo '<!-- rio:end -->'
 } > "$tmp/block.html"

@@ -13,7 +13,7 @@ test("bold bright cyan then reset", () => {
     '<span class="b c14">A</span> B');
 });
 
-test("30-37 and 90-97 map to c0-c15, 39 clears colour", () => {
+test("30-37 and 90-97 map to c0-c15, 39 clears color", () => {
   assert.equal(ansi2html(`${E}[30mA${E}[37mB${E}[90mC${E}[97mD${E}[39mE`)
     .replace(/<span\nclass/g, "<span class"),
     '<span class="c0">A</span><span class="c7">B</span>' +
@@ -24,7 +24,7 @@ test("empty SGR resets", () => {
   assert.equal(ansi2html(`${E}[1mA${E}[mB`), '<span class="b">A</span>B');
 });
 
-test("SGR 22 clears bold, 38/48 extended colours are dropped", () => {
+test("SGR 22 clears bold, 38/48 extended colors are dropped", () => {
   assert.equal(ansi2html(`${E}[1mA${E}[22mB`), '<span class="b">A</span>B');
   assert.equal(ansi2html(`${E}[38;5;31mA${E}[48;2;1;2;3;1mB`),
     'A<span class="b">B</span>');

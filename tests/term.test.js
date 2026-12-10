@@ -8,7 +8,7 @@ import { Screen, Runner, keyBytes, textBytes } from "../assets/rio/term.js";
 const E = "\x1b";
 const key = (key, o = {}) => keyBytes({ key, ...o });
 
-test("text, CR, LF and colours", () => {
+test("text, CR, LF and colors", () => {
   const s = new Screen();
   s.write(`a${E}[0;1;96mb${E}[0mc\r\nd`);
   assert.equal(s.text(), "abc\nd");

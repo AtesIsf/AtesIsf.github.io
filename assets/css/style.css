@@ -53,7 +53,7 @@ nav a:hover { color: var(--text); }
 nav a[aria-current] { color: var(--active); font-weight: 600; }
 .nav-icon { height: 1em; width: auto; vertical-align: -.15em; }
 
-/* Terminal frame: foot colours, plain border, scrolls instead of wrapping */
+/* Terminal frame: foot colors, plain border, scrolls instead of wrapping */
 pre {
   overflow-x: auto; margin: 1rem 0; padding: .75rem 1rem;
   background: var(--term-bg); color: var(--term-fg);
@@ -104,6 +104,21 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 1.5rem; }
 dt { color: var(--subtle); }
 dd { margin: 0; overflow-wrap: anywhere; }
 footer { padding: 1rem 0 1rem; color: var(--subtle); }
+
+/* Setup: horizontal strip of desktops, each framed in its colorscheme */
+.shots {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
+  gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.shot {
+  margin: 0; scroll-snap-align: start; background: var(--s-bg);
+  color: var(--s-fg); border: 1px solid var(--s-ac);
+}
+.shot img { display: block; }
+.shot figcaption { padding: .5rem .75rem; font-size: .875rem; }
+.shot b { color: var(--s-ac); }
+.shot-nav { display: flex; gap: .75rem; margin: .75rem 0 1rem; }
 
 @media (min-width: 60rem) {
   body {

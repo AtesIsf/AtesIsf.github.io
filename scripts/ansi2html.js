@@ -1,4 +1,4 @@
-// Converts console text with SGR colour codes to HTML spans.
+// Converts console text with SGR color codes to HTML spans.
 // Handles SGR 0, 1, 22, 30-37, 90-97, 39; every other escape is dropped.
 // CLI: node ansi2html.js < in.txt > out.html
 const { esc, sgr, cls } = require("../assets/rio/ansi.js");

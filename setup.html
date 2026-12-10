@@ -26,7 +26,7 @@ tierlist.">
 <li><a href="https://github.com/AtesIsf">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
 <li><a href="assets/files/resume.pdf">Resume</a></li>
-<li><a href="mailto:aisfendi@purdue.edu">Email</a></li>
+<li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
 </ul>
 <nav aria-label="Main">
 <a href="index.html">Home</a>
@@ -42,7 +42,7 @@ width="41" height="48"></a>
 <h1>Current Linux Setup</h1>
 <p class="meta">Fun fact: this website uses the same colorscheme (Kanagawa
 Dragon) and font (Cascadia Code Mono) as my Linux setup, and the terminal on
-the <a href="index.html">Home</a> page uses the foot colours too. My
+the <a href="index.html">Home</a> page uses my foot colors too. My
 <a href="https://github.com/AtesIsf/dotfiles">dotfiles</a> are on
 GitHub.</p>
 <p>I'm currently running Gentoo Linux on a custom, stripped-down kernel.</p>
@@ -67,18 +67,57 @@ GitHub.</p>
   /       .`     MEMORY:    0.8G / 30.7G (3%)
   \____.-`       DISK:      104.1 GiB / 914.8 GiB (12%)
 </pre>
-<h2>Current Desktop</h2>
-<p><img src="assets/img/rice-dec2026.webp"
-width="1600" height="1067"
-alt="Screenshot of my current Linux desktop"></p>
-<h2>My Gentoo setup from November 2026</h2>
-<p><img src="assets/img/rice-nov2026.webp"
-width="1600" height="1067" loading="lazy"
-alt="Screenshot of my Gentoo setup from November 2026"></p>
-<h2>My old EndeavourOS setup from May 2025</h2>
-<p><img src="assets/img/rice2.webp"
-width="1600" height="1067" loading="lazy"
-alt="Screenshot of my old EndeavourOS setup from May 2025"></p>
+<h2>My desktops</h2>
+<p class="meta">Newest first. Scroll right for older setups; each one is
+framed in its own colorscheme.</p>
+<div class="shots" tabindex="0" role="region"
+aria-label="Desktop screenshots, newest first">
+<figure class="shot"
+style="--s-bg: #181616; --s-fg: #c5c9c5; --s-ac: #c4b28a">
+<img src="assets/img/rice-dec2026.webp" width="1600" height="1067"
+alt="Screenshot of my current Gentoo desktop">
+<figcaption><b>Kanagawa Dragon</b>: Gentoo, December 2026
+(current)</figcaption>
+</figure>
+<figure class="shot"
+style="--s-bg: #191724; --s-fg: #e0def4; --s-ac: #c4a7e7">
+<img src="assets/img/rice-nov2026.webp" width="1600" height="1067"
+loading="lazy" alt="Screenshot of my Gentoo desktop from November 2026">
+<figcaption><b>Rosé Pine</b>: Gentoo, November 2026</figcaption>
+</figure>
+<figure class="shot"
+style="--s-bg: #282828; --s-fg: #d4be98; --s-ac: #e78a4e">
+<img src="assets/img/rice2.webp" width="1600" height="1067"
+loading="lazy"
+alt="Screenshot of my old EndeavourOS desktop from May 2025">
+<figcaption><b>Gruvbox Material</b>: EndeavourOS, May 2025</figcaption>
+</figure>
+</div>
+<script>
+// Newer/Older buttons for mouse users; touch, trackpad and arrow keys
+// scroll the strip natively.
+const strip = document.querySelector(".shots");
+const bar = document.createElement("div");
+bar.className = "shot-nav";
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const mk = (label, dir) => {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = () => strip.scrollBy({ left: dir * strip.clientWidth,
+    behavior: still.matches ? "auto" : "smooth" });
+  bar.append(b);
+  return b;
+};
+const newer = mk("Newer", -1), older = mk("Older", 1);
+const sync = () => {
+  newer.disabled = strip.scrollLeft < 8;
+  older.disabled =
+    strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8;
+};
+strip.addEventListener("scroll", sync, { passive: true });
+strip.after(bar);
+sync();
+</script>
 <h2>Tierlist of Linux Distributions I have tried</h2>
 <p><img src="assets/img/tierlist.webp"
 width="878" height="603" loading="lazy"

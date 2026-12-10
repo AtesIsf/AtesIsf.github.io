@@ -28,7 +28,7 @@ kernel.">
 <li><a href="https://github.com/AtesIsf">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
 <li><a href="assets/files/resume.pdf">Resume</a></li>
-<li><a href="mailto:aisfendi@purdue.edu">Email</a></li>
+<li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
 </ul>
 <nav aria-label="Main">
 <a href="index.html" aria-current="page">Home</a>
@@ -52,6 +52,13 @@ width="41" height="48"></a>
 how things work under the hood.</p>
 <p>Previously co-authored an <a href="research.html">ICLR 2023 paper</a> on
 biologically plausible neural networks.</p>
+<section>
+<h2>Now</h2>
+<p>Building <a href="https://github.com/AtesIsf/Rio">RIO</a>, a 64-bit
+RISC-V OS kernel in C and Assembly, and my
+<a href="research.html">research platform</a> under Prof. Midhul
+Vuppalapati.</p>
+</section>
 <!-- rio:begin -->
 <figure>
 <pre class="term" tabindex="0">
@@ -101,15 +108,16 @@ List of Processes:
 </pre>
 <figcaption class="caption">Captured from RIO commit
 <a href="https://github.com/AtesIsf/Rio/commit/2e2b74f">2e2b74f</a>,
-2026-12-09. Even this terminal uses my foot colour scheme (Kanagawa
-Dragon), like the rest of the site.</figcaption>
+2026-12-09. Just like the site itself, even this terminal uses my
+colorscheme! (see <a href="setup.html">Setup</a> for more
+info)</figcaption>
 </figure>
 <!-- rio:end -->
 <script>
 // Nothing emulator-related loads until the button is clicked (or #boot).
 const fig = document.querySelector("figure");
 const btn = document.createElement("button");
-btn.textContent = "Boot RIO";
+btn.textContent = "Try it yourself: boot RIO";
 btn.onclick = () => {
   btn.disabled = true;
   import("./assets/rio/term.js")
@@ -118,18 +126,9 @@ btn.onclick = () => {
       ". Reload the page to try again."; })
     .finally(() => { btn.disabled = false; });
 };
-fig.after(btn);
+fig.before(btn);
 if (location.hash === "#boot") btn.click();
 </script>
-<section>
-<h2>Now</h2>
-<p>Working on <a href="https://github.com/AtesIsf/Rio">RIO</a>, a 64-bit
-RISC-V OS kernel in C and Assembly.</p>
-<p>As an undergraduate <a href="research.html">research assistant</a> under
-Prof. Midhul Vuppalapati, adding Sv39 paging and user/kernel isolation to RIO
-for research on virtual memory correctness and datacenter operating
-systems.</p>
-</section>
 <section>
 <h2>Education</h2>
 <p>Junior at Purdue University, John Martinson Honors College.
@@ -141,6 +140,10 @@ Systems Software</span></li>
 <li>B.S. in Economics<span class="sub">Concentration in Mathematical
 Economics</span></li>
 <li>Minor in Mathematics</li>
+</ul>
+<ul>
+<li>Üsküdar American Academy, IB Diploma, 2019–2024</li>
+<li>Erkan Ulu, middle school, 2017–2019</li>
 </ul>
 </section>
 <section>
