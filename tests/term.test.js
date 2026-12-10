@@ -113,6 +113,17 @@ test("idle runner skips seven frames out of eight", () => {
   assert.ok(calls.length > 0 && calls.length < 8, String(calls.length));
 });
 
+test("the boot placeholder is replaced by RIO's first output", () => {
+  const m = fakeMachine([], { t: 0 });
+  const screen = new Screen();
+  const run = new Runner(m, screen, () => 0);
+  run.placeholder("Booting RIO…");
+  assert.match(screen.html(), /Booting RIO…/);
+  for (const c of "Welcome") m.out(c.charCodeAt(0));
+  assert.doesNotMatch(screen.html(), /Booting/);
+  assert.match(screen.html(), /Welcome/);
+});
+
 test("runner never idles before RIO's first output (slow boot)", () => {
   const clock = { t: 0 };
   const calls = [];

@@ -123,7 +123,9 @@ export class Runner {
     this.active = Infinity; // set by the first output or input
     this.prev = null; // previous frame timestamp
     this.n = 0;
+    this.waiting = false; // a placeholder is on screen until RIO prints
     machine.onOutput((b) => {
+      if (this.waiting) { screen.clear(); this.waiting = false; }
       screen.write(String.fromCharCode(b));
       this.dirty = true;
       this.active = now();
@@ -133,6 +135,12 @@ export class Runner {
   input(bytes) {
     this.machine.uart.input(bytes);
     this.active = this.now();
+  }
+
+  // Shown until RIO's first output replaces it (boot can take seconds).
+  placeholder(text) {
+    this.screen.write(text);
+    this.waiting = this.dirty = true;
   }
 
   idle() { return this.now() - this.active > 3000; }
@@ -230,6 +238,7 @@ export async function boot(pre, btn) {
   const start = () => {
     const machine = new Machine({ elf, clock: realTimeClock() });
     run = new Runner(machine, screen);
+    run.placeholder("Booting RIO…");
     machine.onPowerOff(() => stop("RIO powered off.", true));
     running = true;
     btn.textContent = "Reset";
