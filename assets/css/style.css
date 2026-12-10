@@ -99,6 +99,8 @@ article { margin: 0 0 2rem; }
 main p, main ul { margin: 0 0 1rem; }
 main > h2, main > section > h2 { margin-top: 2rem; }
 .sub { display: block; font-size: .875rem; }
+/* keep a phrase on one line where it fits */
+.keep { display: inline-block; }
 .featured { padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 1.5rem; }
 dt { color: var(--subtle); }
