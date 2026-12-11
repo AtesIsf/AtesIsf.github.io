@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { Machine, EmuUnsupported } from "../assets/rio/emu/machine.js";
+import { Machine, EmuUnsupported } from "./run-elf.js";
 
 // Hosts hand-assembled code in a real ELF's RAM (the ELF is only a vehicle:
 // its first words at 0x80000000 are overwritten).

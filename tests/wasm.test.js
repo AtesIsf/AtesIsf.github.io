@@ -45,3 +45,31 @@ test("lockstep agrees on every riscv-tests ELF until tohost", () => {
     assert.equal(lockstep(a, b, { every: 1, max: 2e5, done }), null, f);
   }
 });
+
+test("lockstep agrees across the RIO boot to its prompt", () => {
+  const [a, b] = pair({ elf: rio });
+  const prompt = (m, out) => Buffer.from(out).includes(">>> ");
+  assert.equal(lockstep(a, b, { every: 100000, max: 2e7, done: prompt }),
+    null);
+});
+
+test("EmuUnsupported says the same on both machines", () => {
+  const cases = {
+    csr: [0x74702573], // csrr a0, 0x747
+    fp: [0x02007053], // fadd.d
+    clint: [0x020002b7, 0x0002a503], // lui t0, 0x2000; lw a0, 0(t0)
+    thre: [0x100002b7, 0x00200313, 0x006280a3], // UART IER = THRE
+  };
+  for (const [name, words] of Object.entries(cases)) {
+    const errs = pair({ elf: add, ramSize: 16 << 20 }).map((m) => {
+      words.forEach((w, i) => m.bus.ram.setUint32(i * 4, w, true));
+      try { m.step(100); } catch (e) { return e; }
+      return null;
+    });
+    assert.ok(errs[0], name);
+    assert.equal(errs[1]?.message, errs[0].message, name);
+    for (const k of ["pc", "insn", "csr", "addr"]) {
+      assert.equal(errs[1][k], errs[0][k], `${name}.${k}`);
+    }
+  }
+});

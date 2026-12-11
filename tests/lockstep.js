@@ -22,7 +22,7 @@ function diff(a, b, outA, outB) {
   return null;
 }
 
-// done(a): stop early, e.g. when riscv-tests' tohost is written
+// done(a, output): stop early, e.g. when riscv-tests' tohost is written
 export function lockstep(a, b, { every = 1000, max = 1e6, done } = {}) {
   const outA = [], outB = [];
   a.onOutput((c) => outA.push(c));
@@ -31,7 +31,7 @@ export function lockstep(a, b, { every = 1000, max = 1e6, done } = {}) {
   for (;;) {
     const d = diff(a, b, outA, outB);
     if (d) return { at: n, what: d[0], js: d[1], wasm: d[2] };
-    if (n >= max || !a.powered || done?.(a)) return null;
+    if (n >= max || !a.powered || done?.(a, outA)) return null;
     n += a.step(every);
     b.step(every);
   }
