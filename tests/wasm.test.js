@@ -73,3 +73,23 @@ test("EmuUnsupported says the same on both machines", () => {
     }
   }
 });
+
+test("WASM boots RIO at least 2.5 times as fast as JS", async () => {
+  const js = await import("../assets/rio/emu/machine.js");
+  const wasm = await import("../assets/rio/emu/wasm.js");
+  const boot = (emu) => { // best of 3, in ms
+    let best = Infinity;
+    for (let k = 0; k < 3; k++) {
+      const m = new emu.Machine({ elf: rio, clock: emu.instructionClock() });
+      const out = [];
+      m.onOutput((c) => out.push(c));
+      const t0 = performance.now();
+      while (!Buffer.from(out).includes(">>> ")) m.step(100000);
+      best = Math.min(best, performance.now() - t0);
+    }
+    return best;
+  };
+  const [a, b] = [boot(js), boot(wasm)];
+  console.log(`# boot: JS ${a.toFixed(0)} ms, WASM ${b.toFixed(0)} ms`);
+  assert.ok(a / b >= 2.5, `only ${(a / b).toFixed(1)}x`);
+});
