@@ -22,12 +22,19 @@ export class EmuUnsupported extends Error {
 // instructions. 1 per tick makes rio-test report a timing defect.
 export const instructionClock = (perTick = 10) => (cnt) =>
   Math.floor(cnt / perTick);
-// Wall clock at 10 MHz for the browser.
-// Never runs faster than one tick per 2 instructions: below that RIO's own
-// timing checks fail, which is what a slow phone would otherwise cause.
-export const realTimeClock = () => {
-  const t0 = performance.now();
-  return (cnt) => Math.min((performance.now() - t0) * 10000, cnt / 2);
+// Wall clock at 10 MHz for the browser. Guest time never advances faster
+// than one tick per 2 instructions: below that RIO's own timing checks
+// fail (a slow phone). So between frames, when nothing runs, it lags
+// instead of jumping ahead, and catches up while the emulator runs: a
+// jump would cost RIO timer ticks, and its `sleep` counts ticks.
+export const realTimeClock = (now = () => performance.now()) => {
+  const t0 = now();
+  let t = 0, last = 0; // guest ticks and instructions at the previous call
+  return (cnt) => { // cnt restarts at 0 after a guest reset
+    t = Math.min((now() - t0) * 10000, t + Math.max(0, cnt - last) / 2);
+    last = cnt;
+    return t;
+  };
 };
 
 let module, loading;

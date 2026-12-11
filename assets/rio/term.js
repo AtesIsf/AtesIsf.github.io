@@ -105,12 +105,13 @@ export const textBytes = (s) =>
   Array.from(s.replace(/\r?\n/g, "\r"), (c) => c.charCodeAt(0))
     .filter((b) => b === 9 || b === 13 || (b >= 32 && b <= 127));
 
-// Drives a machine into a screen. RIO busy-polls (no wfi), so once the
-// console has been quiet for 3 s and nothing was typed, it runs only every
-// 8th frame at a 2 ms budget. It never idles before RIO's first output:
-// a slow phone (Low Power Mode) needs more than 3 s just to boot.
-// shortcut: idling also slows RIO's `sleep`; fix by detecting the sleeping
-// state if that ever matters.
+// Drives a machine into a screen. RIO busy-polls (no wfi), so once it
+// waits at its prompt and the console has been quiet for 3 s, it runs only
+// every 8th frame at a 2 ms budget. It never idles before RIO's first
+// output (a slow phone in Low Power Mode needs more than 3 s to boot) or
+// while a command runs, from Enter to the next prompt (`sleep 5000`).
+// shortcut: after the shell's `exit` no prompt comes back, so it never
+// idles again; detect that if it matters.
 // shortcut: LibreWolf's resist-fingerprinting rounds performance.now() to
 // 16.7 ms, so a budget really runs up to the next tick (~10 ms measured);
 // upgrade to counting instructions per frame if that load matters.
@@ -124,15 +125,21 @@ export class Runner {
     this.prev = null; // previous frame timestamp
     this.n = 0;
     this.waiting = false; // a placeholder is on screen until RIO prints
+    this.busy = false; // a command runs: from Enter to the next prompt
+    this.tail = ""; // the last 4 characters RIO printed
     machine.onOutput((b) => {
       if (this.waiting) { screen.clear(); this.waiting = false; }
-      screen.write(String.fromCharCode(b));
+      const c = String.fromCharCode(b);
+      this.tail = (this.tail + c).slice(-4);
+      if (this.tail === ">>> ") this.busy = false;
+      screen.write(c);
       this.dirty = true;
       this.active = now();
     });
   }
 
   input(bytes) {
+    if (bytes.includes(13)) this.busy = true;
     this.machine.uart.input(bytes);
     this.active = this.now();
   }
@@ -143,7 +150,7 @@ export class Runner {
     this.waiting = this.dirty = true;
   }
 
-  idle() { return this.now() - this.active > 3000; }
+  idle() { return !this.busy && this.now() - this.active > 3000; }
 
   // One animation frame of work; throws what the emulator throws. ts is the
   // rAF timestamp: the budget stays under half the frame interval (120 Hz).
