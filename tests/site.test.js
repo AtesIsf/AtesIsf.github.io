@@ -68,3 +68,9 @@ test("home: boot script is inline, loads nothing before the click", () => {
   assert.ok(h.includes('import("./assets/rio/term.js")'));
   assert.ok(h.indexOf("<script") > h.indexOf("<!-- rio:end -->"));
 });
+
+test("the terminal runs rio.wasm", () => {
+  assert.ok(fs.existsSync(path.join(root, "assets/rio/emu/rio.wasm")));
+  assert.ok(read("assets/rio/emu/wasm.js").includes('"rio.wasm"'));
+  assert.ok(read("assets/rio/term.js").includes('from "./emu/wasm.js"'));
+});

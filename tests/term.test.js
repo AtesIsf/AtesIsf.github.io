@@ -2,8 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { Machine, instructionClock } from "../assets/rio/emu/machine.js";
+import { Machine, instructionClock, loadWasm }
+  from "../assets/rio/emu/wasm.js";
 import { Screen, Runner, keyBytes, textBytes } from "../assets/rio/term.js";
+
+await loadWasm();
 
 const E = "\x1b";
 const key = (key, o = {}) => keyBytes({ key, ...o });

@@ -1,7 +1,7 @@
 // Live RIO terminal: Screen (console bytes -> HTML), keyBytes (key event ->
 // UART bytes), Runner (machine + screen + CPU budget) and boot (the DOM
 // glue). Only boot touches the DOM, so the rest runs under Node tests.
-import { Machine, realTimeClock } from "./emu/machine.js";
+import { Machine, loadWasm, realTimeClock } from "./emu/wasm.js";
 import { esc, sgr, cls } from "./ansi.js";
 
 const SCROLLBACK = 500;
@@ -159,7 +159,8 @@ export class Runner {
 }
 
 export async function boot(pre, btn) {
-  const res = await fetch(new URL("rio.elf", import.meta.url));
+  const [res] = await Promise.all([
+    fetch(new URL("rio.elf", import.meta.url)), loadWasm()]);
   if (!res.ok) throw new Error(`rio.elf: HTTP ${res.status}`);
   const elf = new Uint8Array(await res.arrayBuffer());
   const screen = new Screen();
