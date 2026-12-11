@@ -2,7 +2,12 @@
 // way the test environment does: a write to `tohost` (1 = pass, n = test
 // case n>>1 failed).
 import { readFileSync } from "node:fs";
-import { Machine, instructionClock } from "../assets/rio/emu/machine.js";
+
+// EMU=wasm runs every test on rio.wasm instead of the JS emulator.
+const emu = await import(process.env.EMU === "wasm" ?
+  "../assets/rio/emu/wasm.js" : "../assets/rio/emu/machine.js");
+await emu.loadWasm?.();
+export const { Machine, instructionClock, EmuUnsupported } = emu;
 
 export function runElf(path, { maxInsns = 5e6 } = {}) {
   const m = new Machine({ elf: readFileSync(path), ramSize: 16 << 20 });

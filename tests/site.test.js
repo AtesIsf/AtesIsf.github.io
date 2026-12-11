@@ -49,6 +49,7 @@ test("touched files have no line over 80 columns", () => {
     "tests/riscv-skip.js", "tests/riscv-tests.test.js",
     "tests/emu-rio.test.js", "tests/emu-units.test.js",
     "tests/emu-qemu.test.js", "tests/wasm-build.test.js",
+    "tests/wasm.test.js", "tests/lockstep.js",
     "scripts/build-wasm.sh",
     "tests/term.test.js", "assets/rio/term.js", "assets/rio/ansi.js",
     ...fs.readdirSync(path.join(root, "assets/rio/emu"))
