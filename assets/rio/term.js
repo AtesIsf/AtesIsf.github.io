@@ -109,9 +109,8 @@ export const textBytes = (s) =>
 // waits at its prompt and the console has been quiet for 3 s, it runs only
 // every 8th frame at a 2 ms budget. It never idles before RIO's first
 // output (a slow phone in Low Power Mode needs more than 3 s to boot) or
-// while a command runs, from Enter to the next prompt (`sleep 5000`).
-// shortcut: after the shell's `exit` no prompt comes back, so it never
-// idles again; detect that if it matters.
+// while a command runs, from Enter to the next prompt (`sleep 5000`;
+// `exit` gets one too: RIO starts a fresh shell).
 // shortcut: LibreWolf's resist-fingerprinting rounds performance.now() to
 // 16.7 ms, so a budget really runs up to the next tick (~10 ms measured);
 // upgrade to counting instructions per frame if that load matters.
