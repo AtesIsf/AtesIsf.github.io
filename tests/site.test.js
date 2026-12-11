@@ -48,10 +48,12 @@ test("touched files have no line over 80 columns", () => {
     "tests/ansi2html.test.js", "tests/rio.test.js", "tests/run-elf.js",
     "tests/riscv-skip.js", "tests/riscv-tests.test.js",
     "tests/emu-rio.test.js", "tests/emu-units.test.js",
-    "tests/emu-qemu.test.js",
+    "tests/emu-qemu.test.js", "tests/wasm-build.test.js",
+    "scripts/build-wasm.sh",
     "tests/term.test.js", "assets/rio/term.js", "assets/rio/ansi.js",
     ...fs.readdirSync(path.join(root, "assets/rio/emu"))
-      .map((f) => "assets/rio/emu/" + f)];
+      .filter((f) => f.endsWith(".js")).map((f) => "assets/rio/emu/" + f),
+    ...fs.readdirSync(path.join(root, "emu/c")).map((f) => "emu/c/" + f)];
   for (const f of files) {
     read(f).split("\n").forEach((l, i) =>
       assert.ok([...l].length <= 80, `${f}:${i + 1} is ${[...l].length}`));
