@@ -117,7 +117,7 @@ info)</figcaption>
 // Nothing emulator-related loads until the button is clicked (or #boot).
 const fig = document.querySelector("figure");
 const btn = document.createElement("button");
-btn.textContent = "Try it yourself: boot RIO";
+btn.textContent = "Boot RIO using the site's custom WASM RISC-V emulator";
 btn.onclick = () => {
   btn.disabled = true;
   import("./assets/rio/term.js")
