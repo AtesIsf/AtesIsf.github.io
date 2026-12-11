@@ -218,6 +218,7 @@ export async function boot(pre, btn) {
   // clean: wipe the screen first, like `clear && echo msg`
   const stop = (msg, clean = false) => {
     running = false;
+    pre.classList.add("off"); // no input any more: no cursor
     if (clean) screen.clear();
     screen.write(`${clean ? "" : "\r\n"}${msg}\r\n`);
     run.dirty = true;
@@ -242,6 +243,7 @@ export async function boot(pre, btn) {
     run.placeholder("Booting RIO…");
     machine.onPowerOff(() => stop("RIO powered off.", true));
     running = true;
+    pre.classList.remove("off");
     btn.textContent = "Reset";
     draw();
     pre.scrollIntoView({ block: "nearest" });

@@ -74,6 +74,12 @@ pre.cowsay { display: flex; justify-content: safe center; }
 /* Live terminal */
 .live { height: 24rem; max-height: 70vh; overflow: auto; cursor: text; }
 .cur { background: var(--term-fg); color: var(--term-bg); }
+/* Unfocused: a hollow block, like foot. Powered off: none. */
+.live:not(:focus, :has(+ .kbd:focus)) .cur {
+  background: none; color: inherit;
+  outline: 1px solid var(--term-fg); outline-offset: -1px;
+}
+.live.off .cur { background: none; color: inherit; outline: none; }
 .kbd {
   position: absolute; width: 1px; height: 1px; opacity: 0; padding: 0;
   border: 0; font-size: 16px; resize: none;
