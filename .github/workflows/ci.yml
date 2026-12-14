@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # No clang in this image, so the rio.wasm freshness test skips: its
+    # bytes only match when built with the same clang version.
+    container: node:26-slim
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test tests/
