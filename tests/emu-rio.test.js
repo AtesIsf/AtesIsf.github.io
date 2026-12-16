@@ -10,15 +10,15 @@ const golden = (f) => readFileSync(fx(f), "utf8");
 // the only value that legitimately differs between runs
 const norm = (s) => s.replace(/(UPTIME:.*?)\d+h \d+m \d+s/g, "$1<t>");
 
-test("rio.elf prints the QEMU boot banner, reaching the prompt in <400 ms",
-  () => {
+test("rio.elf prints the QEMU boot banner, reaching the prompt in <1 s", () => {
   const t0 = performance.now();
   const r = drive(site("assets/rio/rio.elf"), [], { until: ">>> " });
   const ms = performance.now() - t0;
   console.log(`# boot: ${r.insns} instructions, ${ms.toFixed(0)} ms, ` +
     `${(r.insns / ms / 1000).toFixed(1)} MIPS`);
   assert.equal(r.text, golden("rio-boot.qemu.txt"));
-  assert.ok(ms < 400, `boot took ${ms.toFixed(0)} ms`); // JS took ~280
+  // loose: a shared CI runner took 418 ms for what takes ~100 ms here
+  assert.ok(ms < 1000, `boot took ${ms.toFixed(0)} ms`);
 });
 
 test("rio-test.elf output equals QEMU's, exit status 0", () => {
