@@ -32,6 +32,9 @@ drive() { node "$SITE/scripts/drive.js" "$RIO_DIR" "$engine" "$@"; }
 mapfile -t cmds < "$SITE/tests/fixtures/session.cmds"
 drive rio.elf "${cmds[@]}" > "$tmp/session.txt" ||
   { echo "Error: rio.elf session failed under QEMU" >&2; exit 1; }
+# the home page shows a shorter session than the tests use
+drive rio.elf fetch shutdown > "$tmp/home.txt" ||
+  { echo "Error: rio.elf home session failed under QEMU" >&2; exit 1; }
 drive rio-test.elf > "$tmp/rio-test.txt" ||
   { echo "Error: rio-test.elf failed under QEMU (see its output)" >&2
     cat "$tmp/rio-test.txt" >&2; exit 1; }
@@ -39,7 +42,7 @@ drive rio-test.elf > "$tmp/rio-test.txt" ||
 node -e 'const s = require("fs").readFileSync(0, "utf8");
   process.stdout.write(s.slice(0, s.indexOf(">>> ") + 4))' \
   < "$tmp/session.txt" > "$tmp/boot.txt"
-sed '/./,$!d' "$tmp/session.txt" > "$tmp/raw.txt" # drop leading blank lines
+sed '/./,$!d' "$tmp/home.txt" > "$tmp/raw.txt" # drop leading blank lines
 {
   echo '<!-- rio:begin -->'
   echo '<figure>'
