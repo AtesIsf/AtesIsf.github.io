@@ -1,4 +1,4 @@
-/* Archivo for reading, Cascadia Mono only for terminals and code */
+/* Archivo for reading, Cascadia Mono only for terminals */
 @font-face {
   font-family: "Archivo";
   src: url("../fonts/Archivo-latin-ext.woff2") format("woff2");
@@ -32,7 +32,7 @@ body {
 }
 main, footer { padding: 0 var(--edge); }
 h1, h2, h3 {
-  margin: 0; color: var(--text); font-stretch: 112%; line-height: 1.15;
+  margin: 0; font-stretch: 112%; line-height: 1.15;
   text-wrap: balance;
 }
 h1 {
@@ -62,17 +62,16 @@ figure { margin: 0; }
 /* Top bar, after my waybar: the current page is a filled block */
 .bar {
   display: flex; flex-wrap: wrap; justify-content: space-between;
-  gap: 0 2rem; padding: .375rem var(--edge); font-size: .9375rem;
+  gap: 0 2rem; padding: .375rem var(--edge); font-size: .8125rem;
 }
 .bar nav, .bar ul {
-  display: flex; flex-wrap: wrap; list-style: none; margin: 0;
-  padding: 0;
+  display: flex; flex-wrap: wrap; list-style: none; padding: 0;
+  margin: 0 -.375rem;
 }
 .bar a {
-  display: inline-block; padding: .3rem .7rem; color: var(--text);
+  display: inline-block; padding: .3rem .375rem; color: var(--text);
   text-decoration: none;
 }
-.bar nav, .bar ul { margin-inline: -.7rem; }
 .bar ul a { color: var(--subtle); }
 .bar a:hover { color: var(--link-hover); }
 .bar a[aria-current] { background: var(--ansi2); color: var(--base); }
@@ -93,8 +92,10 @@ figure { margin: 0; }
   margin: 0 0 1.25rem; font-size: clamp(2.6rem, 11vw, 4.75rem);
   line-height: 1;
 }
-.hero p { font-size: 1.1875rem; max-width: 34rem; }
+.hero p { font-size: 1.1875rem; max-width: 36rem; }
 .hero p:last-child { margin: 0; }
+/* where the terminal sits depends on the window width */
+.beside { display: none; }
 .hero .intern { color: var(--accent); font-weight: 600; }
 /* A foot window under sway: the border turns green while it has focus */
 .hero figure {
@@ -104,15 +105,15 @@ figure { margin: 0; }
 .hero figure:has(pre:focus, .kbd:focus) { border-color: var(--ansi2); }
 .hero figure pre, .hero figure:has(.kbd:focus) .live { outline: 0; }
 /* same height before and after boot, so nothing jumps */
-.hero pre { border: 0; height: 22rem; max-height: none; }
+.hero pre { border: 0; height: 22rem; }
 .hero button { position: absolute; right: 1rem; bottom: 1rem; }
 .hero .live ~ button {
   inset: .5rem .75rem auto auto; padding: .15rem .6rem;
   background: var(--border); color: var(--text);
 }
+/* a strip above the output for Reset, so it covers no text */
+.hero .live { border-top: 2.5rem solid var(--term-bg); }
 .hero .live ~ button:hover { background: var(--ansi2); color: var(--base); }
-
-code { font-family: var(--mono); font-size: .9em; }
 
 /* Terminal frame: foot colors, scrolls instead of wrapping */
 pre {
@@ -132,7 +133,7 @@ pre {
 .c14 { color: var(--ansi14); } .c15 { color: var(--ansi15); }
 
 /* Live terminal */
-.live { height: 24rem; max-height: 70vh; overflow: auto; cursor: text; }
+.live { overflow: auto; cursor: text; }
 .cur { background: var(--term-fg); color: var(--term-bg); }
 /* Unfocused: a hollow block, like foot. Powered off: none. */
 .live:not(.off, :focus, :has(+ .kbd:focus)) .cur {
@@ -156,24 +157,32 @@ button:disabled {
 
 /* Content */
 .caption, .meta, .sub { color: var(--subtle); font-size: .9375rem; }
-.caption { margin-top: .75rem; max-width: 65ch; }
+.caption { margin-top: .75rem; }
 .meta { margin-bottom: .75rem; }
 .sub { display: block; }
 .entry-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.row, .cols, .points { grid-template-columns: minmax(0, 1fr); }
-.row { display: grid; gap: 1.5rem; margin-bottom: 5rem; }
-.cols { display: grid; gap: 2rem 3rem; margin-bottom: 5rem; }
-.cols h2, .cols h3 { margin-bottom: .5rem; }
-.cols p:last-child, .points p { margin-bottom: 0; }
+.row, .cols, .rio, .cards {
+  display: grid; gap: 2.5rem 3rem; margin-bottom: 5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.row { gap: 1.5rem; }
+.cols { row-gap: 2rem; }
+.cols h3 { margin-bottom: .5rem; }
+.cols p:last-child { margin-bottom: 0; }
 .hero + script + .cols { margin-top: 5rem; }
-.points { display: grid; gap: 1.75rem 3rem; }
-.points h3 { margin-bottom: .25rem; }
 .frames { display: grid; gap: .5rem; }
 .frames img { width: 100%; }
 .wide { margin: -2rem 0 5rem; }
-.stack { display: grid; gap: 1.5rem; align-content: start; }
-.stack img { border: 1px solid var(--border); }
-article > .meta + figure { margin-bottom: 1.5rem; }
+/* Projects: RIO at full width, the rest as equal columns */
+.rio ul, .cols ul { margin: 0; padding-left: 1.1rem; }
+.rio ul { columns: 15.5rem; }
+.rio li, .cols li { margin-bottom: .4rem; break-inside: avoid; }
+.rio li::marker, .cols li::marker { color: var(--ansi14); }
+.rio svg { width: 11rem; }
+.rio text {
+  font: 700 15px var(--mono); fill: var(--ansi14); white-space: pre;
+}
+.cards img { border: 1px solid var(--border); margin-bottom: 1rem; }
 dl {
   display: grid; grid-template-columns: max-content 1fr;
   gap: .25rem 1.5rem; margin: 0 0 1rem;
@@ -187,7 +196,8 @@ footer {
 footer p { margin: 0; }
 
 /* Charts */
-.chart { width: 100%; font-size: 13px; }
+/* the SVG scales down on phones, so its text starts larger there */
+.chart { width: 100%; font-size: 22px; }
 .chart text { fill: var(--subtle); }
 .chart .grid { stroke: var(--border); }
 .chart path {
@@ -195,6 +205,30 @@ footer p { margin: 0; }
   stroke: var(--ansi9);
 }
 .chart .key { fill: var(--text); }
+
+/* Setup: looser than the work pages */
+.desk { font-size: 1.125rem; }
+.desk main > * { max-width: 68rem; margin-inline: auto; }
+.desk h1, .desk h2 { font-stretch: 100%; font-weight: 600; }
+.desk h1 { font-size: clamp(2.25rem, 4vw, 3rem); margin-block: 3.5rem 1rem; }
+.desk h2 { font-size: 1.5rem; }
+.desk small {
+  color: var(--subtle); font-size: .9375rem; font-weight: 400;
+  letter-spacing: 0;
+}
+.desk .lead {
+  max-width: 68rem; font-size: 1.25rem; margin-bottom: 3rem;
+  text-wrap: pretty;
+}
+.desk pre, .tiers img, .shot { border-radius: .75rem; }
+.tiers { display: grid; gap: 1.5rem 2rem; margin: 1.5rem 0 5rem; }
+.tiers img { width: 34rem; }
+.tiers dl { margin: 0; font-size: 1rem; line-height: 1.4; }
+/* Terminal text shrinks to fit isfetch's widest line, 37.5em, in its box */
+.boxes { --box: 100cqw; container-type: inline-size; }
+.boxes pre {
+  font-size: clamp(.6875rem, (var(--box) - 2.25rem) / 37.5, .875rem);
+}
 
 /* Setup: horizontal strip of desktops, each framed in its colorscheme */
 .shots {
@@ -204,26 +238,51 @@ footer p { margin: 0; }
 }
 .shot {
   scroll-snap-align: start; background: var(--s-bg); color: var(--s-fg);
-  border: 1px solid var(--s-ac);
+  border: 1px solid var(--s-ac); overflow: hidden;
 }
 .shot img { width: 100%; }
 .shot figcaption { padding: .5rem .75rem; font-size: .9375rem; }
 .shot b { color: var(--s-ac); }
 .shot-nav { display: flex; gap: .75rem; margin: .75rem 0 5rem; }
 
+/* phones get a smaller top bar, so it stays two rows */
+@media (min-width: 30rem) {
+  .bar { font-size: .9375rem; }
+  .bar a { padding-inline: .7rem; }
+  .bar nav, .bar ul { margin-inline: -.7rem; }
+}
 @media (min-width: 48rem) {
-  .points, .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* shared rows, so both terminals start and end level */
-  .boxes { row-gap: 0; }
-  .boxes > div {
-    display: grid; grid-row: span 3; grid-template-rows: subgrid;
-  }
+  .chart { font-size: 13px; }
+  .hero .live { border-top: 0; }
   .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 64rem) {
   .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; }
+  .rio { grid-template-columns: 23rem minmax(0, 1fr) 11rem; }
+  /* shared rows, so titles, images, text and links line up */
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; }
+  .cards article {
+    display: grid; grid-row: span 5; grid-template-rows: subgrid;
+  }
+  /* shared rows, so both terminals start and end level */
+  .boxes {
+    --box: (100cqw - 3rem) / 2; row-gap: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .boxes > div {
+    display: grid; grid-row: span 2; grid-template-rows: subgrid;
+  }
 }
 @media (min-width: 72rem) {
+  .beside { display: inline; }
+  .under { display: none; }
+  /* one verdict level with each of the image's five equal rows; the image
+     already shows the letters, so they stay for screen readers only */
+  .tiers { grid-template-columns: 34rem minmax(0, 1fr); }
+  .tiers dl {
+    grid: auto-flow 1fr / 1fr; gap: 0; align-items: center;
+  }
+  .tiers dt { position: absolute; left: -999px; }
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
     min-height: min(52rem, 100svh - 3rem);

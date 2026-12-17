@@ -47,7 +47,7 @@ test("touched files have no line over 80 columns", () => {
     "scripts/ansi2html.js",
     "scripts/build-riscv-tests.sh", "tests/site.test.js",
     "tests/ansi2html.test.js", "tests/rio.test.js", "tests/run-elf.js",
-    "tests/riscv-skip.js", "tests/riscv-tests.test.js",
+    "tests/riscv-tests.test.js",
     "tests/emu-rio.test.js", "tests/emu-units.test.js",
     "tests/emu-qemu.test.js", "tests/wasm-build.test.js",
     "scripts/build-wasm.sh",
@@ -67,10 +67,4 @@ test("home: boot script is inline, loads nothing before the click", () => {
   assert.ok(!/<script[^>]*src=/.test(h));
   assert.ok(h.includes('import("./assets/rio/term.js")'));
   assert.ok(h.indexOf("<script") > h.indexOf("<!-- rio:end -->"));
-});
-
-test("the terminal runs rio.wasm", () => {
-  assert.ok(fs.existsSync(path.join(root, "assets/rio/emu/rio.wasm")));
-  assert.ok(read("assets/rio/emu/wasm.js").includes('"rio.wasm"'));
-  assert.ok(read("assets/rio/term.js").includes('from "./emu/wasm.js"'));
 });

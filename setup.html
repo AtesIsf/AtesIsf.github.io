@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Current Linux Setup - Ateş İsfendiyaroğlu</title>
+<title>My Linux Setup - Ateş İsfendiyaroğlu</title>
 <meta name="description"
 content="Ateş İsfendiyaroğlu's Gentoo Linux setup, dotfiles and distro
 tierlist.">
-<meta property="og:title" content="Current Linux Setup - Ateş İsfendiyaroğlu">
+<meta property="og:title" content="My Linux Setup - Ateş İsfendiyaroğlu">
 <meta property="og:description"
 content="Ateş İsfendiyaroğlu's Gentoo Linux setup, dotfiles and distro
 tierlist.">
@@ -16,7 +16,7 @@ tierlist.">
 <link rel="stylesheet" href="assets/css/palette.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="desk">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <nav aria-label="Main">
@@ -31,16 +31,49 @@ width="41" height="48"></a>
 <ul>
 <li><a href="https://github.com/AtesIsf">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
+<li><a
+href="https://openreview.net/profile?id=~Ates_Isfendiyaroglu1">
+OpenReview</a></li>
 <li><a href="assets/files/resume.pdf">Resume</a></li>
 <li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
 </ul>
 </header>
 <main id="main">
-<h1>Current Linux Setup</h1>
+<h1>My Linux setup</h1>
+<p class="lead">This site uses my current setup's colorscheme (Kanagawa Dragon)
+and terminal font (Cascadia Mono). See my
+<a href="https://github.com/AtesIsf/dotfiles">dotfiles</a>.</p>
+<section class="cols boxes">
+<div>
+<h2>My custom kernel
+<small>(I'm not done stripping it down yet!)</small></h2>
+<pre>
+ ______________________________________
+/ My kernel is 15.6 MB vs. 23.1 MB for \
+\ the stock Gentoo kernel              /
+ --------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+</pre>
+</div>
+<div>
+<h2>My own fetch, based on ufetch</h2>
+<pre>
+    .-----.      ats@larpbox
+  .`    _  `.    OS:        Gentoo Linux
+  `.   (_)   `.  KERNEL:    Linux 6.18.64-gentoo-r1-ats-custom
+    `.        /  UPTIME:    0 hours, 3 minutes
+   .`       .`   PACKAGES:  820 (portage), 18 (flatpak)
+  /       .`     MEMORY:    0.8G / 30.7G (3%)
+  \____.-`       DISK:      104.1 GiB / 914.8 GiB (12%)
+</pre>
+</div>
+</section>
 <section>
 <h2>My desktops</h2>
-<p class="meta">Newest first. Scroll right for older setups; each one is
-framed in its own colorscheme.</p>
 <div class="shots" tabindex="0" role="region"
 aria-label="Desktop screenshots, newest first">
 <figure class="shot"
@@ -60,8 +93,8 @@ loading="lazy" alt="Screenshot of my Gentoo desktop from November 2026">
 style="--s-bg: #282828; --s-fg: #ebdbb2; --s-ac: #a89984">
 <img src="assets/img/rice2.webp" width="1600" height="1067"
 loading="lazy"
-alt="Screenshot of my old EndeavourOS desktop from May 2025">
-<figcaption><b>Gruvbox</b>: EndeavourOS, May 2025</figcaption>
+alt="Screenshot of my old EndeavourOS desktop from May 2024">
+<figcaption><b>Gruvbox</b>: EndeavourOS, May 2024</figcaption>
 </figure>
 <figure class="shot"
 style="--s-bg: #000000; --s-fg: #ffffff; --s-ac: #4c7899">
@@ -98,44 +131,30 @@ strip.after(bar);
 sync();
 </script>
 </section>
-<section class="cols pair boxes">
-<div>
-<h2>A stripped-down kernel</h2>
-<p>I run Gentoo Linux on a custom kernel. My
-<a href="https://github.com/AtesIsf/dotfiles">dotfiles</a> are on
-GitHub.</p>
-<pre>
- ______________________________________
-/ My kernel is 15.6 MB vs. 23.1 MB for \
-\ the stock Gentoo kernel              /
- --------------------------------------
-        \   ^__^
-         \  (oo)\_______
-            (__)\       )\/\
-                ||----w |
-                ||     ||
-</pre>
-</div>
-<div>
-<h2>isfetch</h2>
-<p>My custom fetch, based on ufetch. This site's colors (Kanagawa Dragon) and
-terminal font (Cascadia Mono) come from this setup.</p>
-<pre>
-    .-----.      ats@larpbox
-  .`    _  `.    OS:        Gentoo Linux
-  `.   (_)   `.  KERNEL:    Linux 6.18.64-gentoo-r1-ats-custom
-    `.        /  UPTIME:    0 hours, 3 minutes
-   .`       .`   PACKAGES:  820 (portage), 18 (flatpak)
-  /       .`     MEMORY:    0.8G / 30.7G (3%)
-  \____.-`       DISK:      104.1 GiB / 914.8 GiB (12%)
-</pre>
-</div>
-</section>
-<section class="row">
-<h2>Tierlist of Linux distributions I have tried</h2>
+<section>
+<h2>Tierlist of distros I've tried</h2>
+<div class="tiers">
 <img src="assets/img/tierlist.webp"
 width="878" height="603" loading="lazy"
 alt="Tierlist of Linux distributions I have tried">
+<dl>
+<dt>S</dt>
+<dd>I love watching grass grow.</dd>
+<dt>A</dt>
+<dd>EndeavourOS has the perfect amount of "abstraction" over Arch without
+becoming bloated. Arch is great for minimalism and customization.</dd>
+<dt>B</dt>
+<dd>Fedora is nice, but I'm not the greatest fan of dnf. Debian also works
+well. CachyOS is decent, but way too bloated for an Arch distro. Mint is also
+nice: it's what Ubuntu should have been.</dd>
+<dt>C</dt>
+<dd>Ubuntu has been bloated and unstable in my experience, and Pop!_OS is the
+same way. Tails is nice, but I just don't have a use case for it (thankfully
+so, I guess).</dd>
+<dt>D</dt>
+<dd>Just why. This is just Ubuntu with KDE.</dd>
+</dl>
+</div>
 </section>
 </main>
 <footer>

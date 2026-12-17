@@ -181,7 +181,7 @@ export async function boot(pre, btn) {
   ta.setAttribute("autocomplete", "off");
   ta.spellcheck = false;
   pre.after(ta);
-  pre.className = "term live";
+  pre.className = "live";
   pre.setAttribute("aria-label", "RIO terminal");
   pre.setAttribute("role", "textbox");
   pre.setAttribute("aria-multiline", "true");
@@ -220,6 +220,13 @@ export async function boot(pre, btn) {
     run.dirty = false;
     pre.innerHTML = screen.html();
     pre.scrollTop = pre.scrollHeight;
+    // follow the cursor sideways too, for long lines on narrow screens
+    const cur = pre.querySelector(".cur");
+    if (cur) {
+      const x = cur.getBoundingClientRect().right
+        - pre.getBoundingClientRect().left + pre.scrollLeft;
+      pre.scrollLeft = Math.max(0, x + 32 - pre.clientWidth);
+    }
   };
   // clean: wipe the screen first, like `clear && echo msg`
   const stop = (msg, clean = false) => {
@@ -257,9 +264,11 @@ export async function boot(pre, btn) {
     go();
   };
   document.addEventListener("visibilitychange", go);
-  btn.onclick = () => {
+  btn.onclick = (e) => {
     screen.clear();
     start();
+    // a tap moved focus to the button: give the phone keyboard back
+    if (e.pointerType === "touch") ta.focus({ preventScroll: true });
   };
   start();
 }

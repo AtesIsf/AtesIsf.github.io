@@ -95,7 +95,7 @@ EXPORT("run") int32_t run(int32_t n) {
 }
 
 EXPORT("regs") uint32_t regs(void) { return (uint32_t)(uintptr_t)x; }
-// signed, like the JS emulator: high-half addresses are negative
+// signed: high-half addresses are negative
 EXPORT("pc") double get_pc(void) { return (double)(int64_t)pc; }
 EXPORT("priv") int32_t get_priv(void) { return priv; }
 EXPORT("csr") uint64_t peek(uint32_t a) { return csr_peek(a); }
