@@ -49,11 +49,6 @@ sed '/./,$!d' "$tmp/home.txt" > "$tmp/raw.txt" # drop leading blank lines
   echo '<pre class="term" tabindex="0">'
   node "$SITE/scripts/ansi2html.js" < "$tmp/raw.txt"
   echo '</pre>'
-  echo '<figcaption class="caption">Captured from RIO commit'
-  echo "<a href=\"https://github.com/AtesIsf/Rio/commit/$hash\">$desc</a>,"
-  echo "$date. Just like the site itself, even this terminal uses my"
-  echo 'colorscheme! (see <a href="setup.html">Setup</a> for more'
-  echo 'info)</figcaption>'
   echo '</figure>'
   echo '<!-- rio:end -->'
 } > "$tmp/block.html"

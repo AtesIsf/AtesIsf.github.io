@@ -18,17 +18,7 @@ tierlist.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="side">
-<p class="name">Ateş İsfendiyaroğlu</p>
-<p class="role">Systems Software / Security / AI<br>
-Purdue CS &amp; Economics</p>
-<p class="intern">Open to Summer 2027 internships</p>
-<ul class="links">
-<li><a href="https://github.com/AtesIsf">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
-<li><a href="assets/files/resume.pdf">Resume</a></li>
-<li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
-</ul>
+<header class="bar">
 <nav aria-label="Main">
 <a href="index.html">Home</a>
 <a href="projects.html">Projects</a>
@@ -38,36 +28,16 @@ Purdue CS &amp; Economics</p>
 width="41" height="48"></a>
 <a href="writing.html">Writing</a>
 </nav>
+<ul>
+<li><a href="https://github.com/AtesIsf">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
+<li><a href="assets/files/resume.pdf">Resume</a></li>
+<li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
+</ul>
 </header>
 <main id="main">
 <h1>Current Linux Setup</h1>
-<p class="meta">Fun fact: this website uses the same colorscheme (Kanagawa
-Dragon) and font (Cascadia Code Mono) as my Linux setup, and the terminal on
-the <a href="index.html">Home</a> page uses my foot colors too. My
-<a href="https://github.com/AtesIsf/dotfiles">dotfiles</a> are on
-GitHub.</p>
-<p>I'm currently running Gentoo Linux on a custom, stripped-down kernel.</p>
-<pre class="cowsay">
- ______________________________________
-/ My kernel is 15.6 MB vs. 23.1 MB for \
-\ the stock Gentoo kernel              /
- --------------------------------------
-        \   ^__^
-         \  (oo)\_______
-            (__)\       )\/\
-                ||----w |
-                ||     ||
-</pre>
-<h2>isfetch: my custom fetch, based on ufetch</h2>
-<pre>
-    .-----.      ats@larpbox
-  .`    _  `.    OS:        Gentoo Linux
-  `.   (_)   `.  KERNEL:    Linux 6.18.64-gentoo-r1-ats-custom
-    `.        /  UPTIME:    0 hours, 3 minutes
-   .`       .`   PACKAGES:  820 (portage), 18 (flatpak)
-  /       .`     MEMORY:    0.8G / 30.7G (3%)
-  \____.-`       DISK:      104.1 GiB / 914.8 GiB (12%)
-</pre>
+<section>
 <h2>My desktops</h2>
 <p class="meta">Newest first. Scroll right for older setups; each one is
 framed in its own colorscheme.</p>
@@ -127,10 +97,46 @@ strip.addEventListener("scroll", sync, { passive: true });
 strip.after(bar);
 sync();
 </script>
-<h2>Tierlist of Linux Distributions I have tried</h2>
-<p><img src="assets/img/tierlist.webp"
+</section>
+<section class="cols pair boxes">
+<div>
+<h2>A stripped-down kernel</h2>
+<p>I run Gentoo Linux on a custom kernel. My
+<a href="https://github.com/AtesIsf/dotfiles">dotfiles</a> are on
+GitHub.</p>
+<pre>
+ ______________________________________
+/ My kernel is 15.6 MB vs. 23.1 MB for \
+\ the stock Gentoo kernel              /
+ --------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+</pre>
+</div>
+<div>
+<h2>isfetch</h2>
+<p>My custom fetch, based on ufetch. This site's colors (Kanagawa Dragon) and
+terminal font (Cascadia Mono) come from this setup.</p>
+<pre>
+    .-----.      ats@larpbox
+  .`    _  `.    OS:        Gentoo Linux
+  `.   (_)   `.  KERNEL:    Linux 6.18.64-gentoo-r1-ats-custom
+    `.        /  UPTIME:    0 hours, 3 minutes
+   .`       .`   PACKAGES:  820 (portage), 18 (flatpak)
+  /       .`     MEMORY:    0.8G / 30.7G (3%)
+  \____.-`       DISK:      104.1 GiB / 914.8 GiB (12%)
+</pre>
+</div>
+</section>
+<section class="row">
+<h2>Tierlist of Linux distributions I have tried</h2>
+<img src="assets/img/tierlist.webp"
 width="878" height="603" loading="lazy"
-alt="Tierlist of Linux distributions I have tried"></p>
+alt="Tierlist of Linux distributions I have tried">
+</section>
 </main>
 <footer>
 <p>&copy; Ateş İsfendiyaroğlu</p>

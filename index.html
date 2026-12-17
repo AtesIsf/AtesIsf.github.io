@@ -20,17 +20,7 @@ kernel.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="side">
-<p class="name">Ateş İsfendiyaroğlu</p>
-<p class="role">Systems Software / Security / AI<br>
-Purdue CS &amp; Economics</p>
-<p class="intern">Open to Summer 2027 internships</p>
-<ul class="links">
-<li><a href="https://github.com/AtesIsf">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
-<li><a href="assets/files/resume.pdf">Resume</a></li>
-<li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
-</ul>
+<header class="bar">
 <nav aria-label="Main">
 <a href="index.html" aria-current="page">Home</a>
 <a href="projects.html">Projects</a>
@@ -40,25 +30,29 @@ Purdue CS &amp; Economics</p>
 width="41" height="48"></a>
 <a href="writing.html">Writing</a>
 </nav>
+<ul>
+<li><a href="https://github.com/AtesIsf">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
+<li><a href="assets/files/resume.pdf">Resume</a></li>
+<li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
+</ul>
 </header>
 <main id="main">
-<h1 class="sr-only">Ateş İsfendiyaroğlu</h1>
 <!--
   PRIVACY: assets/files/resume.pdf is a public, phone-free copy of the
   resume. Never replace it with the application resume (which includes a
   phone number). Build it from ~/Documents/Resume_main.tex with the phone
   line removed, and check the PDF text has no phone number.
 -->
+<section class="hero">
+<div>
+<h1>Ateş İsfendiyaroğlu</h1>
 <p>I build systems software from first principles, and I like understanding
-how things work under the hood.</p>
-<p>Previously co-authored an <a href="research.html">ICLR 2023 paper</a> on
-biologically plausible neural networks.</p>
-<section>
-<h2>Now</h2>
-<p>Building <a href="https://github.com/AtesIsf/Rio">RIO</a>, a 64-bit
-RISC-V OS kernel in C and Assembly, partly as groundwork for my
-<a href="research.html">research</a> with Prof. Midhul Vuppalapati.</p>
-</section>
+how things work under the hood. Right now that means
+<a href="projects.html">RIO</a>, a 64-bit RISC-V kernel in C and
+Assembly.</p>
+<p class="intern">Open to Summer 2027 internships</p>
+</div>
 <!-- rio:begin -->
 <figure>
 <pre class="term" tabindex="0">
@@ -80,18 +74,14 @@ class="b c14">      ||          MEMORY:    </span>524 KiB / 131072 KiB (0.3%)
 
 &gt;&gt;&gt; shutdown
 </pre>
-<figcaption class="caption">Captured from RIO commit
-<a href="https://github.com/AtesIsf/Rio/commit/2e2b74f">2e2b74f</a>,
-2026-12-09. Just like the site itself, even this terminal uses my
-colorscheme! (see <a href="setup.html">Setup</a> for more
-info)</figcaption>
 </figure>
 <!-- rio:end -->
+</section>
 <script>
 // Nothing emulator-related loads until the button is clicked (or #boot).
 const fig = document.querySelector("figure");
 const btn = document.createElement("button");
-btn.textContent = "Boot RIO using the site's custom WASM RISC-V emulator";
+btn.textContent = "Boot RIO";
 btn.onclick = () => {
   btn.disabled = true;
   import("./assets/rio/term.js")
@@ -100,40 +90,34 @@ btn.onclick = () => {
       ". Reload the page to try again."; })
     .finally(() => { btn.disabled = false; });
 };
-fig.before(btn);
+fig.querySelector("pre").after(btn);
 if (location.hash === "#boot") btn.click();
 </script>
-<section>
+<section class="cols trio">
+<div>
 <h2>Education</h2>
-<p>Junior at Purdue University,
-<span class="keep">John Martinson Honors College.</span>
-<span class="sub">Graduating May 2028.</span></p>
-<ul>
-<li>B.S. in Computer Science (Honors)<span class="sub">Concentration in
-Systems Software</span></li>
-<li>B.S. in Economics<span class="sub">Concentration in Mathematical
-Economics</span></li>
-<li>Minor in Mathematics</li>
-</ul>
-<p>Üsküdar American Academy<span class="sub">IB Diploma,
-2019–2024</span></p>
-<p>Erkan Ulu<span class="sub">2017–2019</span></p>
-</section>
-<section>
-<h2>Interests</h2>
-<ul>
-<li>Operating Systems</li>
-<li>Systems Software</li>
-<li>Cybersecurity</li>
-<li>Artificial Intelligence and Machine Learning</li>
-<li>Agentic Workflows (<a href="https://github.com/AtesIsf/agent-skills">See
-my custom agent setups</a>)</li>
-<li>How Digital Systems Affect the Global Economy</li>
-</ul>
+<p>Junior at Purdue University, John Martinson Honors College, graduating
+May 2028.</p>
+</div>
+<div>
+<h3>B.S. in Computer Science (Honors)</h3>
+<p class="sub">Concentration in Systems Software</p>
+<h3>B.S. in Economics</h3>
+<p class="sub">Concentration in Mathematical Economics</p>
+<h3>Minor in Mathematics</h3>
+</div>
+<div>
+<h3>Üsküdar American Academy</h3>
+<p class="sub">IB Diploma, 2019–2024</p>
+<h3>Erkan Ulu</h3>
+<p class="sub">2017–2019</p>
+</div>
 </section>
 </main>
 <footer>
 <p>&copy; Ateş İsfendiyaroğlu</p>
+<p>Wallpaper by
+<a href="https://unsplash.com/photos/2Hzmz15wGik">Pine Watt</a></p>
 </footer>
 </body>
 </html>
