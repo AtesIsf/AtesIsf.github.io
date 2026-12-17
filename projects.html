@@ -18,17 +18,7 @@ chat-cli and more.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="side">
-<p class="name">Ateş İsfendiyaroğlu</p>
-<p class="role">Systems Software / Security / AI<br>
-Purdue CS &amp; Economics</p>
-<p class="intern">Open to Summer 2027 internships</p>
-<ul class="links">
-<li><a href="https://github.com/AtesIsf">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
-<li><a href="assets/files/resume.pdf">Resume</a></li>
-<li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
-</ul>
+<header class="bar">
 <nav aria-label="Main">
 <a href="index.html">Home</a>
 <a href="projects.html" aria-current="page">Projects</a>
@@ -38,95 +28,111 @@ Purdue CS &amp; Economics</p>
 width="41" height="48"></a>
 <a href="writing.html">Writing</a>
 </nav>
+<ul>
+<li><a href="https://github.com/AtesIsf">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
+<li><a
+href="https://openreview.net/profile?id=~Ates_Isfendiyaroglu1">
+OpenReview</a></li>
+<li><a href="assets/files/resume.pdf">Resume</a></li>
+<li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
+</ul>
 </header>
 <main id="main">
 <h1>Projects</h1>
-<article class="featured">
+<article class="rio">
+<div>
 <h2>RIO</h2>
-<p class="meta"><time datetime="2026-09">Sep 2026 – Present</time>
-<span class="tag">In progress</span></p>
-<p>A 64-bit RISC-V OS kernel in C and Assembly that boots on QEMU's virt
-machine and runs user processes in isolated address spaces.</p>
-<ul>
-<li>Boots without firmware: its own boot code configures machine mode,
-delegates traps, and drops into supervisor mode.</li>
-<li>Preemptive priority scheduler: timer interrupts drive a trap dispatcher
-with context switching. Processes synchronize with semaphores and sleep on a
-delta queue.</li>
-<li>Per-process Sv39 address spaces: user processes run in U-mode and enter
-the kernel through an assembly trap vector and ecall syscalls. Memory comes
-from a bitmap-based page allocator that hands out contiguous multi-page
-regions.</li>
-<li>The hunter reaper: killed processes become zombies that a high-priority
-reaper frees along with their memory and page tables.</li>
-<li>Bare-metal test suite: runs headless under QEMU and powers the VM off
-when done.</li>
-</ul>
+<p class="meta"><time datetime="2026-09">Sep 2026 – Present</time></p>
+<p>A 64-bit RISC-V kernel in C and Assembly.</p>
 <dl>
-<dt>Size</dt><dd>~4,700 lines (~6,900 with tests)</dd>
-<dt>Tests</dt><dd>13 test suites across 12 subsystems</dd>
+<dt>Size</dt><dd>~4,600 lines (~6,800 with tests)</dd>
+<dt>Tests</dt><dd>13 suites across 12 subsystems</dd>
 <dt>Stack</dt><dd>C, Assembly, QEMU, Docker/Podman</dd>
-<dt>Repository</dt>
-<dd><a href="https://github.com/AtesIsf/Rio">github.com/AtesIsf/Rio</a></dd>
 </dl>
+<p class="entry-links">
+<a href="index.html#boot">Boot it in your browser</a>
+<a href="https://github.com/AtesIsf/Rio">Repository</a>
+</p>
+</div>
+<ul>
+<li>Sv39 virtual memory</li>
+<li>Per-process address spaces</li>
+<li>Bitmap physical page allocator</li>
+<li>Preemptive priority scheduler</li>
+<li>M-mode to S-mode boot in assembly</li>
+<li>Trap and interrupt dispatch</li>
+<li>User mode with system calls</li>
+<li>Counting semaphores</li>
+<li>Delta-list sleep and timed wakeups</li>
+<li>Producer/consumer UART driver</li>
+<li>Zombie reaper process (the hunter)</li>
+<li>Unkillable "immortal" processes</li>
+<li>Kernel panic and fault isolation</li>
+<li>Interactive shell with fetch</li>
+</ul>
+<figure>
+<!-- parrot by Linda Ball, https://www.asciiart.eu/animals/birds-land -->
+<svg viewBox="0 0 100 100" role="img" aria-label="RIO's parrot, in ASCII art">
+<text x="2" y="15">   \\</text>
+<text x="2" y="31">   (o&gt;</text>
+<text x="2" y="47">   //\</text>
+<text x="2" y="63">___V_/_____</text>
+<text x="2" y="79">   ||</text>
+<text x="2" y="95">   ||</text>
+</svg>
+<figcaption class="caption">Parakeet by
+<a href="https://www.asciiart.eu/animals/birds-land">Linda Ball</a></figcaption>
+</figure>
 </article>
+<div class="cards">
 <article>
 <h2>Monetary-Sim</h2>
 <p class="meta"><time datetime="2026-05">May 2026 – Jun 2026</time></p>
-<p>Agent-based simulation of monetary policy in Go. Goroutines parallelize
-10,000+ agents for a 1.65x speedup over a sequential run. Thread-safe ledger
-and bank guarded by mutexes, verified by money-conservation invariant tests.
-Buffered CSV recording with pandas/Matplotlib visualizations.</p>
+<a href="assets/img/monetary-sim.webp"><img
+src="assets/img/monetary-sim.webp" width="2100" height="1425" loading="lazy"
+alt="Four charts of one run in which the policy rate goes from 4% to 20%, then
+2%: price level, wealth by sector, unemployment and wage expectations"></a>
+<p>Can we observe macroeconomical expectations if we only simulate
+microeconomic interactions at scale? This project claims yes. Goroutines run
+10,000+ agents 1.65x faster than a sequential run, and invariant tests check
+that no money is ever created or lost.</p>
 <p class="entry-links">
-<span class="stack">Stack: Go, Python</span>
+<span>Go, Python</span>
 <a href="https://github.com/AtesIsf/Monetary-Sim">Repository</a>
-</p>
-</article>
-<article>
-<h2>syringe.nvim</h2>
-<p class="meta"><time datetime="2026-06">Jun 2026</time></p>
-<p>Neovim plugin that refactors a selected code range in place using Google
-Antigravity's agentic CLI. Runs asynchronously without blocking the editor,
-strips the model's prose so only code is inserted, and keeps its target range
-valid while you edit elsewhere in the file.</p>
-<p class="entry-links">
-<span class="stack">Stack: Lua</span>
-<a href="https://github.com/AtesIsf/syringe.nvim">Repository</a>
 </p>
 </article>
 <article>
 <h2>chat-cli</h2>
 <p class="meta"><time datetime="2025-10">Oct 2025 – Mar 2026</time></p>
-<p>Peer-to-peer CLI chat in C with direct TLS messaging; the lookup server
-only handles peer discovery and never relays messages. Lookup server built on
-Berkeley Sockets with an open-addressed hash table. Trust-on-first-use (TOFU)
-peer authentication pinning SHA-256 certificate fingerprints in SQLite.</p>
+<a href="assets/img/chat-cli.webp"><img
+src="assets/img/chat-cli.webp" width="1384" height="940" loading="lazy"
+alt="Bob's terminal: a chat with Alice, then a new user's fingerprint being
+stored and an impostor of Alice being rejected"></a>
+<p>Peer-to-peer terminal chat over direct TLS. The server only helps peers
+find each other and never relays messages; certificates are pinned on first
+use.</p>
 <p class="entry-links">
-<span class="stack">Stack: C, OpenSSL, SQLite, Docker</span>
+<span>C, OpenSSL, SQLite, Docker</span>
 <a href="https://github.com/AtesIsf/chat-cli">Repository</a>
-</p>
-</article>
-<article>
-<h2>Simple-OS</h2>
-<p class="meta"><time datetime="2024-08">Aug 2024</time></p>
-<p>Small x86 assembly operating system, an early step toward RIO.</p>
-<p class="entry-links">
-<span class="stack">Stack: Assembly</span>
-<a href="https://github.com/AtesIsf/Simple-OS">Repository</a>
 </p>
 </article>
 <article>
 <h2>snake-ai</h2>
 <p class="meta"><time datetime="2024-05">May 2024 – Jun 2024</time></p>
-<p>Snake AI with a neural network built from scratch, evolved by a genetic
-algorithm (elitism, roulette-wheel selection), reaching 26 apples by
-generation 50. Real-time Raylib GUI renders each 15-snake generation.</p>
+<a href="assets/img/snake-ai.webp"><img
+src="assets/img/snake-ai.webp" width="1400" height="950" loading="lazy"
+alt="Fifteen green snake boards. Generation 49, max apples 37."></a>
+<p>Snakes that learn to play with a neural network built from scratch and
+evolved by a genetic algorithm. No training data, no backpropagation: the best
+players of each generation breed the next.</p>
 <p class="entry-links">
-<span class="stack">Stack: Rust, Raylib</span>
+<span>Rust, Raylib</span>
 <a href="https://github.com/AtesIsf/snake-ai">Repository</a>
 </p>
 </article>
-<p>Older and smaller projects are on
+</div>
+<p>My smaller and older projects are on
 <a href="https://github.com/AtesIsf">GitHub</a>.</p>
 </main>
 <footer>

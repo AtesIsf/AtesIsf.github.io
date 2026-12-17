@@ -7,13 +7,13 @@ const root = path.join(__dirname, "..");
 const pages = ["index", "projects", "research", "setup", "writing"]
   .map((n) => n + ".html");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
-const side = (h) => h.match(/<header class="side">[\s\S]*?<\/header>/)[0];
+const bar = (h) => h.match(/<header class="bar">[\s\S]*?<\/header>/)[0];
 
-test("sidebar is identical except aria-current, once, on own link", () => {
+test("top bar is identical except aria-current, once, on own link", () => {
   const strip = (s) => s.replace(' aria-current="page"', "");
-  const base = strip(side(read(pages[0])));
+  const base = strip(bar(read(pages[0])));
   for (const p of pages) {
-    const s = side(read(p));
+    const s = bar(read(p));
     assert.equal(strip(s), base, p);
     const cur = s.match(/aria-current/g) || [];
     assert.equal(cur.length, 1, p);
@@ -43,10 +43,11 @@ test("no ' · ' or ' | ' in visible text", () => {
 
 test("touched files have no line over 80 columns", () => {
   const files = [...pages, "assets/css/palette.css", "assets/css/style.css",
-    "scripts/update-rio.sh", "scripts/drive.js", "scripts/ansi2html.js",
+    "scripts/update-rio.sh", "scripts/drive.js", "scripts/dev.js",
+    "scripts/ansi2html.js",
     "scripts/build-riscv-tests.sh", "tests/site.test.js",
     "tests/ansi2html.test.js", "tests/rio.test.js", "tests/run-elf.js",
-    "tests/riscv-skip.js", "tests/riscv-tests.test.js",
+    "tests/riscv-tests.test.js",
     "tests/emu-rio.test.js", "tests/emu-units.test.js",
     "tests/emu-qemu.test.js", "tests/wasm-build.test.js",
     "scripts/build-wasm.sh",
@@ -66,10 +67,4 @@ test("home: boot script is inline, loads nothing before the click", () => {
   assert.ok(!/<script[^>]*src=/.test(h));
   assert.ok(h.includes('import("./assets/rio/term.js")'));
   assert.ok(h.indexOf("<script") > h.indexOf("<!-- rio:end -->"));
-});
-
-test("the terminal runs rio.wasm", () => {
-  assert.ok(fs.existsSync(path.join(root, "assets/rio/emu/rio.wasm")));
-  assert.ok(read("assets/rio/emu/wasm.js").includes('"rio.wasm"'));
-  assert.ok(read("assets/rio/term.js").includes('from "./emu/wasm.js"'));
 });

@@ -16,7 +16,8 @@ test("rio.elf prints the QEMU boot banner, reaching the prompt in <1 s", () => {
   const ms = performance.now() - t0;
   console.log(`# boot: ${r.insns} instructions, ${ms.toFixed(0)} ms, ` +
     `${(r.insns / ms / 1000).toFixed(1)} MIPS`);
-  assert.equal(r.text, golden("rio-boot.qemu.txt"));
+  const boot = golden("session.qemu.txt").split(/(?<=>>> )/)[0];
+  assert.equal(r.text, boot);
   // loose: a shared CI runner took 418 ms for what takes ~100 ms here
   assert.ok(ms < 1000, `boot took ${ms.toFixed(0)} ms`);
 });

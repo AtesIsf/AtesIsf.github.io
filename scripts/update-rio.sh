@@ -38,22 +38,13 @@ drive rio.elf fetch shutdown > "$tmp/home.txt" ||
 drive rio-test.elf > "$tmp/rio-test.txt" ||
   { echo "Error: rio-test.elf failed under QEMU (see its output)" >&2
     cat "$tmp/rio-test.txt" >&2; exit 1; }
-# boot golden: everything up to and including the first prompt
-node -e 'const s = require("fs").readFileSync(0, "utf8");
-  process.stdout.write(s.slice(0, s.indexOf(">>> ") + 4))' \
-  < "$tmp/session.txt" > "$tmp/boot.txt"
 sed '/./,$!d' "$tmp/home.txt" > "$tmp/raw.txt" # drop leading blank lines
 {
   echo '<!-- rio:begin -->'
   echo '<figure>'
-  echo '<pre class="term" tabindex="0">'
+  echo '<pre tabindex="0">'
   node "$SITE/scripts/ansi2html.js" < "$tmp/raw.txt"
   echo '</pre>'
-  echo '<figcaption class="caption">Captured from RIO commit'
-  echo "<a href=\"https://github.com/AtesIsf/Rio/commit/$hash\">$desc</a>,"
-  echo "$date. Just like the site itself, even this terminal uses my"
-  echo 'colorscheme! (see <a href="setup.html">Setup</a> for more'
-  echo 'info)</figcaption>'
   echo '</figure>'
   echo '<!-- rio:end -->'
 } > "$tmp/block.html"
@@ -67,10 +58,12 @@ cat "$tmp/index.html" > "$SITE/index.html"
 
 mkdir -p "$SITE/assets/rio"
 cp "$RIO_DIR/rio.elf" "$SITE/assets/rio/rio.elf"
+# visitors download this one, and nothing on the site reads its symbols
+"$ENGINE" run --rm -v "$SITE/assets/rio":/out rio \
+  riscv64-unknown-elf-strip /out/rio.elf
 cp "$RIO_DIR/rio-test.elf" "$SITE/tests/fixtures/rio-test.elf"
 cp "$tmp/session.txt" "$SITE/tests/fixtures/session.qemu.txt"
 cp "$tmp/rio-test.txt" "$SITE/tests/fixtures/rio-test.qemu.txt"
-cp "$tmp/boot.txt" "$SITE/tests/fixtures/rio-boot.qemu.txt"
 printf '{"commit": "%s", "date": "%s"}\n' "$desc" "$date" \
   > "$SITE/assets/rio/version.json"
 

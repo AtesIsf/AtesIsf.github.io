@@ -14,17 +14,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="side">
-<p class="name">Ateş İsfendiyaroğlu</p>
-<p class="role">Systems Software / Security / AI<br>
-Purdue CS &amp; Economics</p>
-<p class="intern">Open to Summer 2027 internships</p>
-<ul class="links">
-<li><a href="https://github.com/AtesIsf">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
-<li><a href="assets/files/resume.pdf">Resume</a></li>
-<li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
-</ul>
+<header class="bar">
 <nav aria-label="Main">
 <a href="index.html">Home</a>
 <a href="projects.html">Projects</a>
@@ -34,22 +24,72 @@ Purdue CS &amp; Economics</p>
 width="41" height="48"></a>
 <a href="writing.html" aria-current="page">Writing</a>
 </nav>
+<ul>
+<li><a href="https://github.com/AtesIsf">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/ates-isf/">LinkedIn</a></li>
+<li><a
+href="https://openreview.net/profile?id=~Ates_Isfendiyaroglu1">
+OpenReview</a></li>
+<li><a href="assets/files/resume.pdf">Resume</a></li>
+<li><a href="mailto:aisfendi@purdue.edu">Contact Me</a></li>
+</ul>
 </header>
 <main id="main">
 <h1>Writing</h1>
-<article>
-<h2>ECON 352: Intermediate Macroeconomics Honors Paper</h2>
-<p class="meta"><time datetime="2026-05">May 2026</time></p>
-<p>An AS-AD analysis of the Greek debt crisis: can the AS-AD model explain
-Greece's 2009 crisis? Using the AS-AD and IS-LM models with FRED data from
-2005 to 2019, I find that the predicted fall in output and prices largely
-holds. Rising real interest rates are the one mismatch, explained by
-collapsing investor confidence. The crisis also illustrates a constraint of a
-monetary union where member states rely on fiscal policy to counteract
-macroeconomic shocks.</p>
+<article class="row">
+<div>
+<h2>An AS-AD Analysis of the Greek Debt Crisis</h2>
+<p class="meta">ECON 352 Honors Paper,
+<time datetime="2026-05">May 2026</time></p>
+<p>Can a textbook model explain Greece's 2009 crisis? Mostly. The predicted
+fall in output and prices holds. The one mismatch is rising real interest
+rates, explained by collapsing investor confidence.</p>
+<p>The crisis also shows a limit of monetary unions: member states have only
+fiscal policy to counteract shocks.</p>
 <p class="entry-links">
 <a href="assets/papers/Ates-Econ352-Honors.pdf">Paper (PDF)</a>
 </p>
+</div>
+<figure>
+<svg class="chart" viewBox="0 0 640 300" role="img"
+aria-label="Greek quarterly real GDP, 2005 to 2019. It peaks at
+62.6 billion euros in 2007 and bottoms out at
+44.7 billion in 2015.">
+<line class="grid" x1="44" x2="628" y1="270" y2="270"/>
+<text x="38" y="274" text-anchor="end">40</text>
+<line class="grid" x1="44" x2="628" y1="188" y2="188"/>
+<text x="38" y="192" text-anchor="end">50</text>
+<line class="grid" x1="44" x2="628" y1="106" y2="106"/>
+<text x="38" y="110" text-anchor="end">60</text>
+<line class="grid" x1="44" x2="628" y1="24" y2="24"/>
+<text x="38" y="28" text-anchor="end">70</text>
+<text x="84" y="292" text-anchor="middle">2006</text>
+<text x="202" y="292" text-anchor="middle">2009</text>
+<text x="321" y="292" text-anchor="middle">2012</text>
+<text x="440" y="292" text-anchor="middle">2015</text>
+<text x="559" y="292" text-anchor="middle">2018</text>
+<path d="M
+44.0,142.9 53.9,140.2 63.8,133.2 73.7,130.4 83.6,114.7 93.5,111.4 103.4,108.2
+113.3,94.8 123.2,97.6 133.1,84.6 143.0,87.0 152.9,92.8 162.8,85.8 172.7,90.4
+182.6,90.2 192.5,93.8 202.4,119.2 212.3,106.9 222.2,108.5 232.1,109.3
+242.0,114.9 251.9,135.6 261.8,150.6 271.7,152.5 281.6,168.5 291.5,176.4
+301.4,185.7 311.3,204.2 321.2,207.8 331.1,217.1 340.9,222.6 350.8,226.5
+360.7,229.2 370.6,228.7 380.5,226.4 390.4,224.6 400.3,225.4 410.2,225.0
+420.1,221.4 430.0,224.2 439.9,222.6 449.8,223.5 459.7,231.2 469.6,222.3
+479.5,226.0 489.4,226.2 499.3,225.2 509.2,223.0 519.1,222.3 529.0,220.3
+538.9,216.9 548.8,219.8 558.7,214.0 568.6,213.3 578.5,212.3 588.4,209.9
+598.3,205.4 608.2,201.8 618.1,203.8 628.0,204.2"/>
+<text class="key" x="133" y="75"
+text-anchor="middle">62.6 in 2007</text>
+<text class="key" x="460" y="251"
+text-anchor="middle">44.7 in 2015</text>
+</svg>
+<figcaption class="caption">Greek real GDP per quarter, in billions of
+chained 2010 euros. Source: Eurostat via
+<a href="https://fred.stlouisfed.org/series/CLVMNACSCAB1GQEL">FRED</a>.
+</figcaption>
+</figure>
+</div>
 </article>
 </main>
 <footer>
