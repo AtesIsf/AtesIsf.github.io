@@ -46,8 +46,8 @@ OpenReview</a></li>
 <p class="meta"><time datetime="2026-09">Sep 2026 – Present</time></p>
 <p>A 64-bit RISC-V kernel in C and Assembly.</p>
 <dl>
-<dt>Size</dt><dd>~4,600 lines (~6,800 with tests)</dd>
-<dt>Tests</dt><dd>13 suites across 12 subsystems</dd>
+<dt>Size</dt><dd>~4,800 lines (~7,100 with tests)</dd>
+<dt>Tests</dt><dd>140+ across 12 subsystems</dd>
 <dt>Stack</dt><dd>C, Assembly, QEMU, Docker/Podman</dd>
 </dl>
 <p class="entry-links">
@@ -58,11 +58,12 @@ OpenReview</a></li>
 <ul>
 <li>Sv39 virtual memory</li>
 <li>Per-process address spaces</li>
+<li>Demand paging</li>
 <li>Bitmap physical page allocator</li>
 <li>Preemptive priority scheduler</li>
 <li>M-mode to S-mode boot in assembly</li>
 <li>Trap and interrupt dispatch</li>
-<li>User mode with system calls</li>
+<li>User mode with 19-syscall ABI</li>
 <li>Counting semaphores</li>
 <li>Delta-list sleep and timed wakeups</li>
 <li>Producer/consumer UART driver</li>

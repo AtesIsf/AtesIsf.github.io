@@ -14,6 +14,7 @@ RIO Shell Commands:
 	getpid:       Prints the curr process id
 	kill <pid>:   Kills the given <pid>
 	spawn <n>:    Spawn a useless process with priority <n>
+	chud:         Run the chud process
 	sleep <ms>:   Sleeps for <ms> milliseconds
 	clear:        Clears the screen
 	echo <msg>:   Echoes the given text <msg>
@@ -25,7 +26,7 @@ RIO Shell Commands:
 [0;1;96m      \\          OS:        [0mRIO
 [0;1;96m      (o>         KERNEL:    [0mrio-riscv64-sv39
 [0;1;96m      //\         UPTIME:    [0m0h 0m 0s
-[0;1;96m   ___V_/_____    PACKAGES:  [0m11 (shell builtins)
+[0;1;96m   ___V_/_____    PACKAGES:  [0m12 (shell builtins)
 [0;1;96m      ||          MEMORY:    [0m524 KiB / 131072 KiB (0.3%)
 [0;1;96m      ||          DISK:      [0m0 KiB / 0 KiB (0%)
 
@@ -38,6 +39,6 @@ List of Processes:
 	PID 3:	uart reader
 	PID 4:	uart writer
 	PID 5:	init
-	PID 6:	rio_shell
+	PID 6:	rio shell
 
 >>> shutdown

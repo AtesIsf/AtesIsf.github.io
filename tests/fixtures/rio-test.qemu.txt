@@ -6,10 +6,6 @@
   [EXPECTED] 513 dots from a priority-100 printer:
 .................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
   [EXPECTED] page fault below: U-mode store to kernel memory
-
-Page Fault:
-	Occurred at: 0xc0001542
-	Cause: 0x8001e018
   [EXPECTED] U-mode write() prints kid, no [LEAK] line:
 kid
 
@@ -33,8 +29,9 @@ List of Processes:
 ============================
     TEST RESULT SUMMARY    
 ============================
-  Verified Invariants:	134
+  Verified Invariants:	143
   Defects Exposed:	0
 ============================
   [RUN] null process dispatch (a hang here is a defect)
   [RUN] U-mode create() with 1 arg (a panic here is a defect)
+  [RUN] U-mode heap/demand-paging tail (may hang or panic)
