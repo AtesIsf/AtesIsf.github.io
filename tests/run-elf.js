@@ -34,7 +34,9 @@ export function drive(path, cmds = [], { until, maxInsns = 2e9 } = {}) {
     .replace(/\r\n?/g, "\n");
   cmds = [...cmds];
   while (m.powered && insns < maxInsns && !(until && text().includes(until))) {
-    insns += m.step(100000);
+    const d = m.step(100000);
+    insns += d;
+    if (!d && m.waiting && m.nextTimer >= 0) m.clock.skipTo(m.nextTimer);
     if (cmds.length && text().split(">>> ").length - 1 > answered) {
       m.uart.input(Buffer.from(cmds.shift() + "\r"));
       answered++;

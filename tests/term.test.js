@@ -92,29 +92,45 @@ test("a real machine renders the fetch output", () => {
   run.input(textBytes("fetch\r"));
   until("shell@rio");
   assert.match(screen.html(), /<span class="b c14">/);
-  assert.equal(run.idle(), false);
   run.input(textBytes("shutdown\r"));
   for (let i = 0; i < 100 && m.powered; i++) run.frame();
   assert.equal(m.powered, false);
 });
 
 const fakeMachine = (calls, clock) => {
-  const m = { powered: true, onOutput(cb) { m.out = cb; },
-    uart: { input() {} },
-    step: () => { calls.push(clock.t); clock.t += 5; } };
+  const m = { powered: true, waiting: false, nextTimer: -1,
+    onOutput(cb) { m.out = cb; }, uart: { input() {} },
+    step: () => { calls.push(clock.t); clock.t += 5; return 1; } };
   return m;
 };
 
-test("idle runner skips seven frames out of eight", () => {
-  const clock = { t: 0 };
-  const calls = [];
-  const m = fakeMachine(calls, clock);
-  const run = new Runner(m, new Screen(), () => clock.t);
-  m.out(62); // RIO printed something, then went quiet
-  clock.t = 10000; // quiet for 10 s
-  let t = clock.t;
-  for (let i = 0; i < 8; i++) { run.frame(i * 16); clock.t = ++t; }
-  assert.ok(calls.length > 0 && calls.length < 8, String(calls.length));
+test("runner skips wfi timer ticks up to wall time and then stops", () => {
+  let wall = 0, skipped = [];
+  const clock = {
+    t: 0,
+    skipTo(target) {
+      if (target > wall) return false;
+      skipped.push(target);
+      return true;
+    },
+  };
+  let ticks = 0;
+  const m = {
+    powered: true, waiting: true, nextTimer: 10000, clock,
+    onOutput() {}, uart: { input() {} },
+    step() {
+      if (skipped.length > ticks) {
+        ticks++;
+        this.nextTimer += 10000;
+        return 100;
+      }
+      return 0;
+    },
+  };
+  const run = new Runner(m, new Screen(), () => wall / 10000);
+  wall = 35000; // 3.5 ms elapsed: wake at 1, 2, 3 ms then stop
+  run.frame(16);
+  assert.deepEqual(skipped, [10000, 20000, 30000]);
 });
 
 test("the boot placeholder is replaced by RIO's first output", () => {
@@ -128,30 +144,6 @@ test("the boot placeholder is replaced by RIO's first output", () => {
   assert.match(screen.html(), /Welcome/);
 });
 
-test("runner never idles before RIO's first output (slow boot)", () => {
-  const clock = { t: 0 };
-  const calls = [];
-  const run = new Runner(fakeMachine(calls, clock), new Screen(),
-    () => clock.t);
-  clock.t = 10000; // 10 s of booting with nothing printed yet
-  assert.equal(run.idle(), false);
-  for (let i = 0; i < 8; i++) run.frame(i * 16);
-  assert.equal(calls.length > 8, true, String(calls.length));
-});
-
-test("runner does not idle while a command runs (sleep 5000)", () => {
-  const clock = { t: 0 };
-  const m = fakeMachine([], clock);
-  const run = new Runner(m, new Screen(), () => clock.t);
-  for (const c of ">>> ") m.out(c.charCodeAt(0));
-  run.input(textBytes("sleep 5000\r"));
-  clock.t = 4000; // quiet for 4 s, still sleeping
-  assert.equal(run.idle(), false);
-  for (const c of "\r\n>>> ") m.out(c.charCodeAt(0));
-  clock.t = 8000; // back at the prompt and quiet
-  assert.equal(run.idle(), true);
-});
-
 test("guest time lags between frames, then catches up, not past wall", () => {
   let wall = 0;
   const clock = realTimeClock(() => wall);
@@ -161,4 +153,8 @@ test("guest time lags between frames, then catches up, not past wall", () => {
   assert.equal(clock(100000), 50000, "catching up");
   assert.equal(clock(1e9), 160000, "never ahead of the wall clock");
   assert.equal(clock(10), 160000, "a guest reset does not go back");
+  assert.equal(clock.skipTo(170000), false, "skipTo never passes wall");
+  wall = 20;
+  assert.equal(clock.skipTo(180000), true, "skipTo advances to stimecmp");
+  assert.equal(clock(10), 180000);
 });

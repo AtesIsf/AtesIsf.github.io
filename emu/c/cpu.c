@@ -47,7 +47,7 @@
 uint64_t x[32], pc, cnt, menvcfg;
 uint32_t ms;
 int priv;
-bool brk, stop;
+bool brk, stop, waiting;
 
 static uint32_t mie, mideleg, medeleg, mip_sw, mcounteren, scounteren;
 static uint64_t mtvec, stvec, mepc, sepc, mcause, scause, mtval, stval;
@@ -105,7 +105,7 @@ void cpu_reset(uint64_t entry) {
   cnt = 0;
   ntrap = cy_off = in_off = 0;
   resv = NO_RESV;
-  brk = stop = false;
+  brk = stop = waiting = false;
   raw = 0;
   mmu_on = false;
   mmu_root = 0;
@@ -256,6 +256,12 @@ static void trap(uint64_t cause, uint64_t tval, bool interrupt) {
   pc = vec & ~3ull;
   if (interrupt && (vec & 3) == 1) pc += 4 * cause;
   brk = true;
+  waiting = false;
+}
+
+// Next Sstc timer tick that can wake the hart, or ~0 if disabled.
+uint64_t next_timer(void) {
+  return (menvcfg & STCE) && (mie & 32u) ? stimecmp : ~0ull;
 }
 
 static uint32_t mip(void) {
@@ -674,7 +680,9 @@ static int sys(uint32_t i, uint32_t rd, uint32_t rs1, uint32_t f3,
     return OK;
   }
   if (f12 == 0x105 && (priv == 3 || (priv == 1 && !(m & TW)))) {
-    return OK; // wfi: waking is the caller's business, nop is legal
+    waiting = true;
+    brk = true;
+    return OK; // wfi: paused until an enabled interrupt is pending
   }
   if (i >> 25 == 9 && priv >= 1 && !(priv == 1 && m & TVM)) {
     mmu_flush(); // sfence.vma
@@ -788,6 +796,10 @@ static int step(void) {
 int cpu_run(uint32_t n) {
   uint64_t end = cnt + n;
   brk = false;
+  if (waiting) {
+    if (!(mip() & mie)) return OK;
+    waiting = false;
+  }
   check_interrupts();
   while (cnt < end) {
     int r = OK;
@@ -806,6 +818,10 @@ int cpu_run(uint32_t n) {
     if (!brk || stop) return OK;
     brk = false;
     cache_flush();
+    if (waiting) {
+      if (!(mip() & mie)) return OK;
+      waiting = false;
+    }
     check_interrupts();
   }
   return OK;

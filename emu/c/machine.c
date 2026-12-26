@@ -90,6 +90,7 @@ EXPORT("run") int32_t run(int32_t n) {
       }
       return -1;
     }
+    if (waiting) break;
   }
   return done;
 }
@@ -101,3 +102,8 @@ EXPORT("priv") int32_t get_priv(void) { return priv; }
 EXPORT("csr") uint64_t peek(uint32_t a) { return csr_peek(a); }
 EXPORT("powered") int32_t get_powered(void) { return powered; }
 EXPORT("resetting") int32_t get_resetting(void) { return resetting; }
+EXPORT("waiting") int32_t get_waiting(void) { return waiting; }
+EXPORT("next_timer") double get_next_timer(void) {
+  uint64_t t = next_timer();
+  return t == ~0ull ? -1 : (double)t;
+}

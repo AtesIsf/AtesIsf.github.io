@@ -20,21 +20,39 @@ export class EmuUnsupported extends Error {
 // Deterministic clock for tests: one 10 MHz tick per `perTick` instructions.
 // 10 models a 100 MIPS machine: RIO's 1 ms tick (10000 ticks) is 100k
 // instructions. 1 per tick makes rio-test report a timing defect.
-export const instructionClock = (perTick = 10) => (cnt) =>
-  Math.floor(cnt / perTick);
+export const instructionClock = (perTick = 10) => {
+  let off = 0, last = 0;
+  const clock = (cnt) => {
+    last = cnt;
+    return Math.floor(cnt / perTick) + off;
+  };
+  clock.skipTo = (target) => {
+    const cur = Math.floor(last / perTick) + off;
+    if (target > cur) off += target - cur;
+    return true;
+  };
+  return clock;
+};
 // Wall clock at 10 MHz for the browser. Guest time never advances faster
-// than one tick per 2 instructions: below that RIO's own timing checks
-// fail (a slow phone). So between frames, when nothing runs, it lags
-// instead of jumping ahead, and catches up while the emulator runs: a
-// jump would cost RIO timer ticks, and its `sleep` counts ticks.
+// than one tick per 2 instructions while running: below that RIO's own
+// timing checks fail (a slow phone). When the guest waits in wfi, skipTo
+// jumps straight to stimecmp (never past wall time) so sleeps stay accurate.
 export const realTimeClock = (now = () => performance.now()) => {
   const t0 = now();
   let t = 0, last = 0; // guest ticks and instructions at the previous call
-  return (cnt) => { // cnt restarts at 0 after a guest reset
-    t = Math.min((now() - t0) * 10000, t + Math.max(0, cnt - last) / 2);
+  const wall = () => (now() - t0) * 10000;
+  const clock = (cnt) => { // cnt restarts at 0 after a guest reset
+    t = Math.min(wall(), t + Math.max(0, cnt - last) / 2);
     last = cnt;
     return t;
   };
+  clock.skipTo = (target) => {
+    const w = wall();
+    if (target > w) return false;
+    if (target > t) t = target;
+    return true;
+  };
+  return clock;
 };
 
 let module, loading;
@@ -96,6 +114,8 @@ export class Machine {
   }
 
   get powered() { return !!this.w.powered(); }
+  get waiting() { return !!this.w.waiting(); }
+  get nextTimer() { return this.w.next_timer(); }
 
   load() {
     const ram = this.bus.ram;

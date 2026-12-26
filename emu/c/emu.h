@@ -19,12 +19,13 @@ extern uint32_t ram_size;
 extern uint64_t x[32], pc, cnt, menvcfg;
 extern uint32_t ms;
 extern int priv;
-extern bool brk, stop;
+extern bool brk, stop, waiting;
 int raise(uint64_t cause, uint64_t tval);
 void cache_flush(void);
 void cpu_reset(uint64_t entry);
 int cpu_run(uint32_t n);
 uint64_t csr_peek(uint32_t a);
+uint64_t next_timer(void);
 
 // mmu.c: access types 0 = fetch, 1 = load, 2 = store/AMO
 extern bool mmu_on;
